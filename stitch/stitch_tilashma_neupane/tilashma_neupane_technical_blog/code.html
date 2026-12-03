@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Blog — Tilashma Neupane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#FEF2F2',
+        'on-primary-container': '#991B1B',
+        'crimson': '#DC2626',
+        'crimson-dark': '#B91C1C',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tactical-grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Top Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../portfolio/Portfolio.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span class="inline-flex items-center justify-center w-7 h-7 bg-secondary text-on-secondary font-label text-label-md border border-secondary group-hover:bg-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">&gt;_</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">tilashma<span class="text-primary">.sec</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../portfolio/Portfolio.html#projects" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Products &amp; Projects</a>
+        <a href="../portfolio/Portfolio.html#achievements" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Achievements</a>
+        <a href="#top" data-design-text-token="label-md" aria-current="page" class="font-label text-label-md text-primary transition-colors duration-state-change">Blog</a>
+        <a href="../event-album/EventAlbum.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Album</a>
+        <a href="../portfolio/Portfolio.html#education" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Education</a>
+        <a href="../portfolio/Portfolio.html#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-outline-variant hover:border-primary rounded-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="../portfolio/Portfolio.html#projects" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Products &amp; Projects</a>
+        <a href="../portfolio/Portfolio.html#achievements" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Achievements</a>
+        <a href="#top" data-design-text-token="label-lg" aria-current="page" class="font-label text-label-lg text-primary py-gutter-xs">Blog</a>
+        <a href="../event-album/EventAlbum.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Album</a>
+        <a href="../portfolio/Portfolio.html#education" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Education</a>
+        <a href="../portfolio/Portfolio.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-primary py-gutter-xs border-t border-outline-variant pt-gutter-sm">Contact -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Blog Index View -->
+    <div id="blog-index-view">
+      <!-- Page Header + Search & Topic Tags -->
+      <section class="tactical-grid-bg border-b border-outline-variant py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../portfolio/Portfolio.html" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span>Back to Portfolio</span>
+            </a>
+            <span id="article-count-status" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs tabular-nums">
+              06 ARTICLES INDEXED
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# cat /var/docs/index.md</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+              Technical Blog &amp; Write-ups
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+              Field notes on security auditing, isolated Linux lab topologies, AppSec hardening patterns, and full-stack engineering.
+            </p>
+          </div>
+
+          <!-- Search Bar + Topic Tag Filters -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pt-gutter-xs">
+            <div class="relative w-full lg:max-w-sm">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="blog-search-input" type="search" aria-label="Search articles" placeholder="Search write-ups, topics, or lab notes..." class="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md rounded-none focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </div>
+
+            <div role="tablist" aria-label="Blog topic tags" class="inline-flex flex-wrap border border-outline-variant bg-surface p-gutter-xs gap-gutter-xs">
+              <button role="tab" type="button" data-topic="all" aria-selected="true" tabindex="0" class="blog-topic-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-secondary text-on-secondary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+              </button>
+              <button role="tab" type="button" data-topic="Offensive Security" aria-selected="false" tabindex="-1" class="blog-topic-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Offensive Security</span>
+              </button>
+              <button role="tab" type="button" data-topic="Linux" aria-selected="false" tabindex="-1" class="blog-topic-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Linux</span>
+              </button>
+              <button role="tab" type="button" data-topic="Web Dev" aria-selected="false" tabindex="-1" class="blog-topic-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Web Dev</span>
+              </button>
+              <button role="tab" type="button" data-topic="Write-ups" aria-selected="false" tabindex="-1" class="blog-topic-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Write-ups</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Post Banner -->
+      <section class="py-12 border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative bg-surface-canvas border border-primary p-gutter-lg md:p-gutter-xl rounded-none grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <span class="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+
+            <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary bg-primary px-gutter-sm py-gutter-xs">FEATURED POST</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">OFFENSIVE SECURITY</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-11-18 // 6 MIN READ</span>
+              </div>
+
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Auditing JWT Implementations in Modern REST &amp; GraphQL APIs
+              </h2>
+
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                A practitioner&#39;s guide to verifying asymmetric signature enforcement, preventing algorithm-downgrade edge cases, and building automated CI checks for token validation middleware.
+              </p>
+
+              <div class="pt-gutter-xs">
+                <button type="button" data-open-post="jwt-auditing" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover rounded-sm transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Read Article -&gt;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs font-label text-label-sm">
+              <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                <span class="text-on-surface-variant">jwt_verify.py</span>
+                <span class="text-on-primary-container">SNIPPET</span>
+              </div>
+              <p class="text-on-surface"><span class="text-primary">jwt.decode</span>(token,</p>
+              <p class="text-on-surface-variant pl-4">key=PUBLIC_KEY,</p>
+              <p class="text-on-surface-variant pl-4">algorithms=[&#34;RS256&#34;],</p>
+              <p class="text-on-surface-variant pl-4">options={&#34;require&#34;: [&#34;exp&#34;, &#34;iss&#34;]}</p>
+              <p class="text-on-surface">)</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Article Cards Grid -->
+      <section class="py-section bg-surface-canvas">
+        <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+          <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Card 1 -->
+            <article data-post-id="jwt-auditing" data-topic="Offensive Security" data-search="auditing jwt implementations modern rest graphql apis asymmetric signature" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">OFFENSIVE SECURITY</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-11-18</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Auditing JWT Implementations in Modern APIs
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Verifying asymmetric key pinning, strict algorithm allowlists, and automated middleware test suites.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-post-id="kvm-pfsense-lab" data-topic="Linux" data-search="building isolated kvm pivot lab pfsense virtual bridge enterprise networks" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">LINUX</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">8 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-10-29</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Building an Isolated KVM Network Lab with pfSense
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Step-by-step virtual bridge topology for simulating segmented enterprise networks and firewall rule auditing.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-post-id="fastapi-nextjs-hardening" data-topic="Web Dev" data-search="hardening fastapi nextjs ssrf idor object level authorization egress allowlists" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">WEB DEV</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-10-04</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Hardening FastAPI &amp; Next.js Against SSRF and IDOR
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Lessons from auditing full-stack builds: enforcing object-level authorization and egress allowlists.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-post-id="she-codes-architecture" data-topic="Write-ups" data-search="she codes hackathon winning architecture saferoute incident reporting rbac" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">WRITE-UPS</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">7 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-09-18</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Inside Our 1st Place SHE Codes Security Architecture
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  How we designed SafeRoute Responder Portal with strict RBAC, rate limiting, and encrypted incident queues.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-post-id="linux-capabilities" data-topic="Linux" data-search="linux capability scoping containers docker seccomp non root" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">LINUX</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-08-11</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Scoping Linux Capabilities for Containerized Services
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Dropping CAP_ALL, enforcing read-only root filesystems, and applying seccomp profiles in Docker Compose.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+            <!-- Card 6 -->
+            <article data-post-id="suricata-pcap-triage" data-topic="Write-ups" data-search="suricata pcap triage packet forensics network detection rules" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="blog-card group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">WRITE-UPS</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">9 MIN READ</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-07-02</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Packet Forensics: Writing Custom Suricata Signatures
+                  </h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Replaying lab PCAPs to validate custom DNS-tunneling and anomalous outbound beacon detection rules.
+                </p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+            </article>
+
+          </div>
+
+          <p id="empty-search-state" class="hidden font-label text-label-md text-on-surface-variant border border-outline-variant bg-surface p-gutter-lg text-center">
+            [0 RESULTS] No articles match your current filter or search query.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Markdown-Style Post Reader View -->
+    <article id="blog-reader-view" class="hidden py-12 md:py-16 bg-surface">
+      <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+          <button id="back-to-articles-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to All Articles</span>
+          </button>
+          <span id="reader-meta-right" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-11-18 // 6 MIN READ</span>
+        </div>
+
+        <header class="flex flex-col gap-gutter-md">
+          <span id="reader-tag" data-design-text-token="label-sm" class="self-start font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">OFFENSIVE SECURITY</span>
+          <h1 id="reader-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Article Title
+          </h1>
+          <p id="reader-lead" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Article summary lead paragraph.
+          </p>
+        </header>
+
+        <div id="reader-body" class="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg font-body text-body-md text-on-surface leading-relaxed">
+          <!-- Populated dynamically by script -->
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer class="border-t-2 border-primary bg-surface-canvas">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        © 2026 Tilashma Neupane. All rights reserved.
+      </span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface hover:text-primary">GitHub -&gt;</a>
+        <a href="https://www.linkedin.com/in/tilashma-neupane/" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface hover:text-primary">LinkedIn -&gt;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      var posts = {
+        'jwt-auditing': {
+          tag: 'OFFENSIVE SECURITY',
+          meta: '2026-11-18 // 6 MIN READ',
+          title: 'Auditing JWT Implementations in Modern APIs',
+          lead: 'A practitioner checklist for verifying asymmetric signature enforcement, key pinning, and claim validation across REST and GraphQL services.',
+          sections: [
+            { h: '1. Why Algorithm Pinning Matters', p: 'JSON Web Tokens rely on the verification library enforcing an explicit allowlist of accepted signing algorithms. When verification accepts header-driven algorithm selection without pinning, tokens signed with unexpected symmetric keys can bypass validation.' },
+            { code: '# Enforce explicit algorithm allowlists in verification\njwt.decode(\n    token,\n    key=PUBLIC_KEY,\n    algorithms=["RS256"],\n    options={"require": ["exp", "iss", "sub"]}\n)' },
+            { h: '2. Key Hardening Checklist', list: ['Pin algorithms server-side rather than trusting the JWT header alg field.', 'Validate iss, aud, and exp claims on every protected route.', 'Separate signing keypairs across staging and production environments.'] }
+          ]
+        },
+        'kvm-pfsense-lab': {
+          tag: 'LINUX',
+          meta: '2026-10-29 // 8 MIN READ',
+          title: 'Building an Isolated KVM Network Lab with pfSense',
+          lead: 'Designing a multi-subnet virtual bridge topology on Linux KVM to test firewall rules, DNS logging, and lateral segmentation safely.',
+          sections: [
+            { h: '1. Segmented Bridge Topology', p: 'Isolating test traffic requires dedicated Linux bridges without default NAT routes to the host LAN. Using libvirt virtual networks, we separate VLAN 10 (workstation), VLAN 20 (DMZ services), and VLAN 30 (internal directory).' },
+            { code: 'root@tilashma:~# virsh net-list --all\n Name          State    Autostart   Persistent\n----------------------------------------------\n lab-vlan10    active   yes         yes\n lab-vlan20    active   yes         yes\n lab-vlan30    active   yes         yes' },
+            { h: '2. Firewall & Telemetry Rules', list: ['Deny inter-VLAN traffic by default on pfSense and log blocked packets.', 'Forward syslog streams to a central collector for rule verification.', 'Snapshot clean base images before running any configuration changes.'] }
+          ]
+        },
+        'fastapi-nextjs-hardening': {
+          tag: 'WEB DEV',
+          meta: '2026-10-04 // 5 MIN READ',
+          title: 'Hardening FastAPI & Next.js Against SSRF and IDOR',
+          lead: 'Practical authorization guards and outbound request allowlists learned from auditing full-stack web applications.',
+          sections: [
+            { h: '1. Object-Level Authorization in FastAPI', p: 'Checking authentication alone is never enough; every resource query must scope by the authenticated principal ID inside the database predicate.' },
+            { code: '@router.get("/incidents/{incident_id}")\nasync def get_incident(incident_id: UUID, user: User = Depends(current_user)):\n    record = await db.fetch_one(Incident, id=incident_id, owner_id=user.id)\n    if not record:\n        raise HTTPException(status_code=404, detail="Not found")\n    return record' },
+            { h: '2. Egress Allowlists for Webhooks', list: ['Validate target hostnames against an explicit domain allowlist.', 'Block private IPv4/IPv6 ranges (127.0.0.0/8, 169.254.169.254) before socket connection.', 'Disable HTTP redirects on server-side fetchers.'] }
+          ]
+        },
+        'she-codes-architecture': {
+          tag: 'WRITE-UPS',
+          meta: '2026-09-18 // 7 MIN READ',
+          title: 'Inside Our 1st Place SHE Codes Security Architecture',
+          lead: 'How our team engineered SafeRoute Responder Portal for 1st Place at SHE Codes (CSITAN × PK IT Club) with security-first defaults.',
+          sections: [
+            { h: '1. Threat Model Under Hackathon Constraints', p: 'Emergency and incident-reporting portals handle sensitive user submissions. We prioritized strict input validation, sliding-window rate limiting, and role-separated triage queues from hour one.' },
+            { h: '2. Core Controls Implemented', list: ['Short-lived JWT access tokens with HTTP-only refresh cookies.', 'Role-based middleware separating reporters from verified responders.', 'Strict Content-Security-Policy headers and parameterized SQL queries.'] }
+          ]
+        },
+        'linux-capabilities': {
+          tag: 'LINUX',
+          meta: '2026-08-11 // 6 MIN READ',
+          title: 'Scoping Linux Capabilities for Containerized Services',
+          lead: 'Reducing container blast radius by dropping all Linux capabilities, mounting read-only root filesystems, and running as unprivileged UIDs.',
+          sections: [
+            { h: '1. Minimal Docker Compose Hardening', p: 'Most web APIs need zero kernel capabilities. Dropping ALL and disabling privilege escalation prevents common container misconfigurations.' },
+            { code: 'services:\n  api:\n    image: tilashma/aegis-api:latest\n    user: "10001:10001"\n    read_only: true\n    cap_drop:\n      - ALL\n    security_opt:\n      - no-new-privileges:true' }
+          ]
+        },
+        'suricata-pcap-triage': {
+          tag: 'WRITE-UPS',
+          meta: '2026-07-02 // 9 MIN READ',
+          title: 'Packet Forensics: Writing Custom Suricata Signatures',
+          lead: 'Using offline PCAP replay in Suricata to validate custom detection rules for DNS anomalies and periodic beaconing.',
+          sections: [
+            { h: '1. Testing Rules Against Lab Captures', p: 'Before deploying rules to a live sensor, replay labeled PCAP files in offline mode to measure false-positive rates.' },
+            { code: 'root@tilashma:~# suricata -r ./lab_capture.pcap -S ./custom.rules -l ./logs/\n[INFO] Alerts logged: ./logs/fast.log (3 matches)' }
+          ]
+        }
+      };
+
+      var topicBtns = document.querySelectorAll('.blog-topic-btn');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.blog-card'));
+      var searchInput = document.getElementById('blog-search-input');
+      var countStatus = document.getElementById('article-count-status');
+      var emptyState = document.getElementById('empty-search-state');
+      var activeTopic = 'all';
+
+      function filterArticles() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var topicMatch = activeTopic === 'all' || card.getAttribute('data-topic') === activeTopic;
+          var textBlob = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+          var queryMatch = !q || textBlob.indexOf(q) !== -1;
+          var show = topicMatch && queryMatch;
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (countStatus) {
+          var padded = visible < 10 ? '0' + visible : String(visible);
+          countStatus.textContent = padded + ' ARTICLES INDEXED';
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visible > 0);
+        }
+      }
+
+      topicBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTopic = btn.getAttribute('data-topic');
+          topicBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            if (active) {
+              b.classList.remove('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+              b.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              b.classList.remove('bg-secondary', 'text-on-secondary');
+              b.classList.add('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+            }
+          });
+          filterArticles();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterArticles);
+      }
+
+      // Markdown-style Reader View
+      var indexView = document.getElementById('blog-index-view');
+      var readerView = document.getElementById('blog-reader-view');
+      var backBtn = document.getElementById('back-to-articles-btn');
+      var rTag = document.getElementById('reader-tag');
+      var rMeta = document.getElementById('reader-meta-right');
+      var rTitle = document.getElementById('reader-title');
+      var rLead = document.getElementById('reader-lead');
+      var rBody = document.getElementById('reader-body');
+
+      function openPost(id) {
+        var post = posts[id];
+        if (!post) return;
+        rTag.textContent = post.tag;
+        rMeta.textContent = post.meta;
+        rTitle.textContent = post.title;
+        rLead.textContent = post.lead;
+        rBody.innerHTML = '';
+
+        post.sections.forEach(function (sec) {
+          if (sec.h) {
+            var h2 = document.createElement('h2');
+            h2.className = 'font-headline text-headline-md text-on-surface pt-gutter-sm';
+            h2.textContent = sec.h;
+            rBody.appendChild(h2);
+          }
+          if (sec.p) {
+            var p = document.createElement('p');
+            p.className = 'font-body text-body-md text-on-surface-variant';
+            p.textContent = sec.p;
+            rBody.appendChild(p);
+          }
+          if (sec.code) {
+            var pre = document.createElement('pre');
+            pre.className = 'bg-surface-canvas border border-outline-variant p-gutter-md font-label text-label-sm text-on-surface overflow-x-auto';
+            pre.textContent = sec.code;
+            rBody.appendChild(pre);
+          }
+          if (sec.list) {
+            var ul = document.createElement('ul');
+            ul.className = 'list-disc pl-gutter-lg flex flex-col gap-gutter-xs text-on-surface-variant';
+            sec.list.forEach(function (item) {
+              var li = document.createElement('li');
+              li.textContent = item;
+              ul.appendChild(li);
+            });
+            rBody.appendChild(ul);
+          }
+        });
+
+        indexView.classList.add('hidden');
+        readerView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-open-post]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openPost(btn.getAttribute('data-open-post'));
+        });
+      });
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          openPost(card.getAttribute('data-post-id'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPost(card.getAttribute('data-post-id'));
+          }
+        });
+      });
+
+      if (backBtn) {
+        backBtn.addEventListener('click', function () {
+          readerView.classList.add('hidden');
+          indexView.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilashma Neupane — Cybersecurity Practitioner &amp; Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#FEF2F2',
+        'on-primary-container': '#991B1B',
+        'crimson': '#DC2626',
+        'crimson-dark': '#B91C1C',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tactical-grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span class="inline-flex items-center justify-center w-7 h-7 bg-secondary text-on-secondary font-label text-label-md border border-secondary group-hover:bg-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">&gt;_</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">tilashma<span class="text-primary">.sec</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#projects" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Products &amp; Projects</a>
+        <a href="#achievements" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Achievements</a>
+        <a href="#blog" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Blog</a>
+        <a href="#album" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Album</a>
+        <a href="#education" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Education</a>
+        <!-- COMPONENT: button-secondary -->
+        <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+        </a>
+      </nav>
+
+      <!-- Mobile menu toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-outline-variant hover:border-primary rounded-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="#projects" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Products &amp; Projects</a>
+        <a href="#achievements" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Achievements</a>
+        <a href="#blog" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Blog</a>
+        <a href="#album" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Album</a>
+        <a href="#education" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Education</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-primary py-gutter-xs border-t border-outline-variant pt-gutter-sm">Contact -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden tactical-grid-bg border-b border-outline-variant">
+      <!-- Subtle Packet / Radar Grid SVG Motif -->
+      <svg class="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-30 hidden lg:block" viewBox="0 0 600 500" fill="none" aria-hidden="true">
+        <circle cx="420" cy="240" r="90" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"></circle>
+        <circle cx="420" cy="240" r="170" stroke="#CBD5E1" stroke-width="1"></circle>
+        <circle cx="420" cy="240" r="250" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="6 6"></circle>
+        <line x1="120" y1="240" x2="600" y2="240" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="420" y1="0" x2="420" y2="500" stroke="#E2E8F0" stroke-width="1"></line>
+        <circle cx="420" cy="240" r="4" fill="#DC2626"></circle>
+        <circle cx="315" cy="145" r="3" fill="#DC2626"></circle>
+        <line x1="420" y1="240" x2="315" y2="145" stroke="#DC2626" stroke-width="1" stroke-dasharray="3 3"></line>
+      </svg>
+
+      <div class="relative max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-primary-container text-on-primary-container border border-primary rounded-sm">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">[ STATUS: OFFENSIVE SECURITY &amp; DEVELOPMENT ]</span>
+          </span>
+
+          <div class="flex flex-col gap-gutter-md">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Tilashma Neupane
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Cybersecurity practitioner and full-stack builder focused on adversarial testing, vulnerability discovery, and breaking systems to engineer stronger defenses. I ship resilient web products and offensive security tooling backed by reproducible virtualized lab research.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Projects</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <div class="flex items-center gap-gutter-sm">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 bg-surface text-on-surface border border-outline-variant hover:border-secondary hover:text-primary rounded-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/tilashma-neupane/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 bg-surface text-on-surface border border-outline-variant hover:border-secondary hover:text-primary rounded-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Tactical Recon / Terminal Card -->
+        <div class="lg:col-span-5">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative bg-surface border border-outline-variant rounded-none">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t-2 border-r-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b-2 border-l-2 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+
+            <!-- Terminal Title Bar -->
+            <header class="px-gutter-md py-gutter-sm bg-surface-container border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-outline" aria-hidden="true"></span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">recon_profile.sh</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">ACTIVE</span>
+            </header>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="pb-gutter-sm border-b border-outline-variant">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                  <span class="text-primary">root@tilashma:~#</span> ./list-domains --active
+                </p>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-md" aria-label="Active security focus areas">
+                <li class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active" class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Offensive Security</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">RED TEAM / RECON</span>
+                </li>
+
+                <li class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active" class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Web &amp; AppSec</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">OWASP / API AUDIT</span>
+                </li>
+
+                <li class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active" class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Linux &amp; Virtualized Labs</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">KVM / ISOLATED NETS</span>
+                </li>
+
+                <li class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active" class="inline-block w-2 h-2 rounded-full bg-primary shrink-0"></span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Full-Stack Builds</span>
+                  </div>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">HARDENED WEB APPS</span>
+                </li>
+              </ul>
+
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">KATHMANDU, NP // UTC+05:45</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">4/4 ONLINE</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Products & Projects Section -->
+    <section id="projects" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# ls -la /builds</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Products &amp; Projects
+            </h2>
+          </div>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Project categories" class="inline-flex flex-wrap border border-outline-variant bg-surface-canvas p-gutter-xs gap-gutter-xs">
+              <button role="tab" id="tab-products" aria-selected="true" aria-controls="panel-products" tabindex="0" class="project-tab-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-secondary text-on-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Products</span>
+              </button>
+              <button role="tab" id="tab-security-projects" aria-selected="false" aria-controls="panel-security-projects" tabindex="-1" class="project-tab-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Security &amp; Dev Projects</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: Products -->
+        <div role="tabpanel" id="panel-products" aria-labelledby="tab-products" tabindex="0" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Product Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Preview Window -->
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">aegis-recon.tilashma.sec</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">LIVE</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+                  <p><span class="text-primary">$</span> subprobe --target target-scope.org --verify-tls</p>
+                  <p class="text-on-surface-variant">[+] 14 active subdomains indexed | 2 misconfigured headers</p>
+                  <p class="text-on-surface-variant">[+] Exported SARIF report -&gt; ./audit_out.json</p>
+                </div>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AegisRecon Surface Mapper</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">PRODUCT</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Automated attack-surface discovery web platform that maps subdomains, TLS posture, and exposed HTTP security headers into exportable audit reports.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Python</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">FastAPI</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">PostgreSQL</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">TypeScript</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change">GitHub -&gt;</a>
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change">Live Preview -&gt;</a>
+            </footer>
+          </article>
+
+          <!-- Product Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Preview Window -->
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">civicpulse.app // she-codes</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">1ST PLACE</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface">
+                  <p><span class="text-primary">POST</span> /api/v1/incidents/verify 201 Created</p>
+                  <p class="text-on-surface-variant">[auth] JWT + RBAC middleware verified</p>
+                  <p class="text-on-surface-variant">[rate-limit] 60 req/min sliding window active</p>
+                </div>
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">SafeRoute Responder Portal</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">PRODUCT</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Zero-trust incident reporting and community dispatch web application built with strict input sanitization, encrypted payloads, and real-time triage queues.
+                </p>
+              </header>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Next.js</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Node.js</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Tailwind CSS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">JWT</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change">GitHub -&gt;</a>
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:text-primary-hover transition-colors duration-state-change">Live Preview -&gt;</a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Panel 2: Security & Dev Projects -->
+        <div role="tabpanel" id="panel-security-projects" aria-labelledby="tab-security-projects" tabindex="0" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Project Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs font-label text-label-sm">
+                <p class="text-on-surface-variant">// VLAN 10 (Attacker) -&gt; VLAN 20 (DMZ) -&gt; VLAN 30 (AD)</p>
+                <p class="text-on-surface"><span class="text-primary">root@lab:~#</span> virsh list --all | grep redteam</p>
+                <p class="text-on-surface-variant">running: kali-pivot, pfsense-fw, dc01-win2022</p>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Isolated Red-Team AD Lab</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Multi-subnet KVM/QEMU virtualized enterprise network with pfSense firewall rules, Active Directory domain controller, and lateral movement telemetry.
+                </p>
+              </header>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Linux KVM</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">pfSense</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Active Directory</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary">GitHub -&gt;</a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">LAB INFRA</span>
+            </footer>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs font-label text-label-sm">
+                <p class="text-on-surface"><span class="text-primary">$</span> pyfuzz-jwt --token eyJhbG... --wordlist common.txt</p>
+                <p class="text-on-surface-variant">[WARN] alg:none accepted on /api/v2/profile</p>
+                <p class="text-on-surface-variant">[INFO] Signature bypass PoC generated</p>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">JWT &amp; Auth Auditor CLI</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Lightweight Python CLI for testing JSON Web Token implementations against algorithm confusion, weak HMAC secrets, and kid injection vectors.
+                </p>
+              </header>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Python</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">AppSec</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">CLI</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary">GitHub -&gt;</a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">SECURITY TOOL</span>
+            </footer>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs font-label text-label-sm">
+                <p class="text-on-surface"><span class="text-primary">$</span> tcpdump -i eth0 -nn &#39;tcp[tcpflags] &amp; tcp-syn != 0&#39;</p>
+                <p class="text-on-surface-variant">10.10.14.8:49210 &gt; 10.10.10.42:443 Flags [S]</p>
+                <p class="text-on-surface-variant">Anomaly threshold triggered: port-sweep detected</p>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PacketTrace NIDS Ruleset</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Custom Suricata &amp; Zeek detection signatures tuned to flag C2 beaconing, DNS tunneling, and lateral SMB enumeration in lab captures.
+                </p>
+              </header>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Suricata</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Wireshark</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Bash</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary">GitHub -&gt;</a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DETECTION</span>
+            </footer>
+          </article>
+
+          <!-- Project Card 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-secondary transition-colors duration-state-change">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="bg-surface border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs font-label text-label-sm">
+                <p class="text-on-surface"><span class="text-primary">$</span> docker compose -f hardened-stack.yml up -d</p>
+                <p class="text-on-surface-variant">[+] seccomp=strict | read_only=true | cap_drop=ALL</p>
+                <p class="text-on-surface-variant">[+] Reverse proxy CSP + HSTS enforced</p>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Hardened Container Blueprint</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Production-ready Docker &amp; Nginx template enforcing non-root execution, dropped Linux capabilities, strict CSP headers, and automated image scanning.
+                </p>
+              </header>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Docker</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Nginx</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-surface border border-outline-variant text-on-surface-variant px-gutter-sm py-gutter-xs">Linux</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary">GitHub -&gt;</a>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">DEVSECOPS</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Achievements & Competitions Section -->
+    <section id="achievements" class="py-section border-b border-outline-variant bg-surface-canvas">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# cat /var/log/achievements.log</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Achievements &amp; Competitions
+          </h2>
+        </div>
+
+        <!-- Featured Top Card: 1st Place Winner — SHE Codes -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative bg-surface border border-primary p-gutter-lg md:p-gutter-xl rounded-none grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <span class="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-12 h-12 shrink-0 bg-primary text-on-primary flex items-center justify-center rounded-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">emoji_events</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary bg-primary px-gutter-sm py-gutter-xs">1ST PLACE WINNER</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">TEAM ACHIEVEMENT // CSITAN × PK IT CLUB</span>
+                </div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                  1st Place Winner — SHE Codes
+                </h3>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Organized by <strong class="text-on-surface font-semibold">CSITAN</strong> in collaboration with <strong class="text-on-surface font-semibold">PK IT Club</strong>. Led architecture and security hardening for our winning full-stack build, delivering encrypted incident reporting, role-based access control, and rapid triage workflows under competition pressure.
+            </p>
+
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">RANK #01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">HACKATHON // KATHMANDU</span>
+            </div>
+          </div>
+
+          <!-- Prominent 16:9 Side-by-Side Framed Photo Container -->
+          <div class="lg:col-span-5">
+            <figure class="relative bg-surface-canvas border border-outline-variant p-gutter-xs">
+              <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t-2 border-r-2 border-primary" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b-2 border-l-2 border-primary" aria-hidden="true"></span>
+              <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+              <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSBBfEMJrPyQEUHot0wwzpUh31o-fJ5tpLcbQL34hpimjDwYS35cl52ZNRJlLEcEwKsbNxFAJOqv40yRfAMn9INv6HcJrM2_OaXV_8Vu2-vmslNLpQ_erW_L9gxETYPGfeRLLYrfUctvTRUo0ho3rO0MJ8WegK7qHQxXTX6aMF6fB-8VZw8QY6Qr7BvM-cysnUN6GLR1XbnpDrz-T2yk2j_V8GZ8qHtqyNgcd043uloIgpwN5yXK1dnic1Lss" alt="1st Place Winning Team at SHE Codes organized by CSITAN and PK IT Club" class="w-full h-full object-cover">
+              </div>
+              <figcaption class="pt-gutter-xs px-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">IMG // SHE_CODES_WIN.JPG</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">16:9 FRAME</span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Additional Clean Slots for Hackathons, CTFs & Community Contributions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Top Photo Slot -->
+              <div class="relative border border-outline-variant bg-surface-canvas p-gutter-xs">
+                <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+                <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRBxIaK5Qzueo_Xf8jUE8l3y6H9IbDpat89aoQ1JnUfkO0FuZrC-OgxM1-9tLIy1M24tEckI9G8CxRIsk1TdtvedaghU41xdC0ZV-JI0M8XMwjri7auc7ocqtqPLhLYo_gn9YWQGxxA9bx2klEMgqc8plkU9XVeePp2oT807DXyOcOA-5wXB1YbHPvUyQHXI9gV2up2a7YSLt0VQuTGHiw6k8JR15UlkCkpUJPi0bIBwstrGoeDCULOZElXDE" alt="CTF and offensive security lab briefing" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">CTF &amp; OFFENSIVE LABS</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">flag</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Web &amp; Network Exploitation Challenges</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Active competitor in regional Capture The Flag events focusing on web application exploitation, privilege escalation, and packet forensics.
+                </p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">VERIFIED WRITE-UPS IN BLOG</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md">
+            <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-secondary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-secondary" aria-hidden="true"></span>
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Top Photo Slot -->
+              <div class="relative border border-outline-variant bg-surface-canvas p-gutter-xs">
+                <span class="pointer-events-none absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+                <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPgyxwiickVIdd_qKxwiC5d_Bz2gwnjwfds5ki6xLa7oe5X8-mGAIgMAQZAKHnHs4dUVy0xHzMJz0OVXmbYIuQdfl9evtC8QOphGgmgzO_epNX-vdAIjEL0PQ-ue3mqzGT3tOUYrMiVDiQOyVicfcq-F7PbvwYETjWgfrJ3f2a1EyD5EjBTRx90WOhevuz2AuDNEg-a8Ywim0UjXeYQG0BxIBU2fEFlrYBy6GMCaCZadoMrlKPc51egHeAVJ9iXA" alt="Open-source security tooling and technical mentorship session" class="w-full h-full object-cover">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">OPEN SOURCE &amp; COMMUNITY</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">hub</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Security Tooling &amp; Technical Mentorship</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Contributing open-source reconnaissance scripts, hardened configuration templates, and hands-on Linux security workshops for local tech communities.
+                </p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">GITHUB.COM/TILASHMANEUPANE</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Technical Blog & Write-ups Section -->
+    <section id="blog" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# tail -n 3 /var/docs/writeups.md</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Technical Blog &amp; Write-ups
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Blog Card 1 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">OFFENSIVE SEC</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 MIN READ</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-11-18</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Exploiting JWT Algorithm Confusion in Modern APIs
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                A practical breakdown of RS256-to-HS256 key confusion attacks, automated detection scripts, and strict token validation patterns.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+          </a>
+
+          <!-- Blog Card 2 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">LAB NOTES</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">8 MIN READ</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-10-29</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Building an Isolated KVM Pivot Lab with pfSense
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Step-by-step virtual bridge topology for simulating segmented enterprise networks, SOCKS pivoting, and firewall rule auditing safely.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+          </a>
+
+          <!-- Blog Card 3 -->
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">DEV</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5 MIN READ</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-10-04</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Hardening FastAPI &amp; Next.js Against SSRF and IDOR
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Lessons from auditing full-stack hackathon builds: enforcing object-level authorization and egress allowlists in production.
+              </p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Read Article -&gt;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Event Album Preview Section -->
+    <section id="album" class="py-section border-b border-outline-variant bg-surface-canvas">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# ls /media/events</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Event Album Preview
+            </h2>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../event-album/EventAlbum.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant hover:border-primary hover:text-primary rounded-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">View Full Event Album -&gt;</span>
+          </a>
+        </div>
+
+        <!-- Bento Photo Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+          <figure class="md:col-span-7 bg-surface border border-outline-variant flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSBBfEMJrPyQEUHot0wwzpUh31o-fJ5tpLcbQL34hpimjDwYS35cl52ZNRJlLEcEwKsbNxFAJOqv40yRfAMn9INv6HcJrM2_OaXV_8Vu2-vmslNLpQ_erW_L9gxETYPGfeRLLYrfUctvTRUo0ho3rO0MJ8WegK7qHQxXTX6aMF6fB-8VZw8QY6Qr7BvM-cysnUN6GLR1XbnpDrz-T2yk2j_V8GZ8qHtqyNgcd043uloIgpwN5yXK1dnic1Lss" alt="Team celebrating 1st Place at SHE Codes organized by CSITAN and PK IT Club" class="w-full h-64 object-cover">
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium">SHE Codes — 1st Place Team Victory (CSITAN × PK IT Club)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="md:col-span-5 bg-surface border border-outline-variant flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRBxIaK5Qzueo_Xf8jUE8l3y6H9IbDpat89aoQ1JnUfkO0FuZrC-OgxM1-9tLIy1M24tEckI9G8CxRIsk1TdtvedaghU41xdC0ZV-JI0M8XMwjri7auc7ocqtqPLhLYo_gn9YWQGxxA9bx2klEMgqc8plkU9XVeePp2oT807DXyOcOA-5wXB1YbHPvUyQHXI9gV2up2a7YSLt0VQuTGHiw6k8JR15UlkCkpUJPi0bIBwstrGoeDCULOZElXDE" alt="Technical cybersecurity and network topology workshop session" class="w-full h-64 object-cover">
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium">Offensive Recon &amp; Network Lab Briefing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="md:col-span-5 bg-surface border border-outline-variant flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1qSKrzHi2f4-jX_Sp_Xt1dhHt3EGzARuMw5cuCYbHDY_LNtMfmjzZ_hVFIJqKafAjnWG_6z8XSDk8iiN2Mj7bjrZ7E2tqwCUOHmX3ygXGaMJuXycfyNwMshnsSgGMciyEyIchyaEns04KHpoARk-KC1GYjwOcD6kbAwnGv4Le67rfxfBXzzpv2nDKonXrqoDSlX6wdOtmRJTf3450BDSHhXWZHViMSgCaiVJ11zwdEzKARo2FpKbW_F8eLL8" alt="Offensive security workstation running terminal logs" class="w-full h-56 object-cover">
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium">Field Workstation &amp; Packet Capture Rig</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="md:col-span-7 bg-surface border border-outline-variant flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPgyxwiickVIdd_qKxwiC5d_Bz2gwnjwfds5ki6xLa7oe5X8-mGAIgMAQZAKHnHs4dUVy0xHzMJz0OVXmbYIuQdfl9evtC8QOphGgmgzO_epNX-vdAIjEL0PQ-ue3mqzGT3tOUYrMiVDiQOyVicfcq-F7PbvwYETjWgfrJ3f2a1EyD5EjBTRx90WOhevuz2AuDNEg-a8Ywim0UjXeYQG0BxIBU2fEFlrYBy6GMCaCZadoMrlKPc51egHeAVJ9iXA" alt="Security researchers and developers collaborating at a Kathmandu tech meetup" class="w-full h-56 object-cover">
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium">Kathmandu Infosec &amp; Builder Meetup</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2025</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Educational Background Timeline -->
+    <section id="education" class="py-section border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# history --academic</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Educational Background
+          </h2>
+        </div>
+
+        <ol class="relative border-l border-outline-variant ml-3 flex flex-col gap-gutter-xl">
+          <!-- Milestone 1 -->
+          <li class="pl-gutter-lg relative">
+            <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-surface" aria-hidden="true"></span>
+            <div class="bg-surface-canvas border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BSc. CSIT (3rd Semester)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Texas International College</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs tabular-nums self-start md:self-center">
+                Enrolled: 2083 BS (2026 AD) – Present
+              </span>
+            </div>
+          </li>
+
+          <!-- Milestone 2 -->
+          <li class="pl-gutter-lg relative">
+            <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-secondary border-2 border-surface" aria-hidden="true"></span>
+            <div class="bg-surface-canvas border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Higher Secondary (+2 / Grade 12)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kathmandu Model College, Bagbazar</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant bg-surface border border-outline-variant px-gutter-sm py-gutter-xs tabular-nums self-start md:self-center">
+                Passed: 2082 BS (2025 AD)
+              </span>
+            </div>
+          </li>
+
+          <!-- Milestone 3 -->
+          <li class="pl-gutter-lg relative">
+            <span class="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-secondary border-2 border-surface" aria-hidden="true"></span>
+            <div class="bg-surface-canvas border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Secondary Education Examination (SEE / Grade 10)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">The Skylark English School, Dhapasi</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant bg-surface border border-outline-variant px-gutter-sm py-gutter-xs tabular-nums self-start md:self-center">
+                Passed: 2079 BS (2023 AD)
+              </span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. Footer & Contact Section -->
+  <footer id="contact" class="border-t-2 border-primary bg-surface-canvas">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Left Info -->
+      <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# ./initiate-contact</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Get in Touch
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Open to security research collaborations, AppSec audits, offensive tooling work, and resilient full-stack engineering engagements.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change">
+            GitHub -&gt;
+          </a>
+          <a href="https://www.linkedin.com/in/tilashma-neupane/" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change">
+            LinkedIn -&gt;
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Contact Form -->
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name</span>
+              <input type="text" name="name" required placeholder="Your name or organization" class="w-full px-gutter-md py-gutter-sm bg-surface-canvas border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md rounded-none focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+              <input type="email" name="email" required placeholder="you@domain.com" class="w-full px-gutter-md py-gutter-sm bg-surface-canvas border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md rounded-none focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Message</span>
+            <textarea name="message" rows="4" required placeholder="Scope, security inquiry, or project brief..." class="w-full px-gutter-md py-gutter-sm bg-surface-canvas border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md rounded-none focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change"></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+            <span id="form-feedback" data-design-text-token="label-sm" class="font-label text-label-sm text-success hidden" role="status">
+              [OK] Message queued. Tilashma will respond shortly.
+            </span>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="ml-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          © 2026 Tilashma Neupane. All rights reserved.
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          TILASHMA.SEC // TACTICAL LIGHT
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Products vs Security & Dev Projects Tabs
+      var tabButtons = document.querySelectorAll('.project-tab-btn');
+      var panels = {
+        'tab-products': document.getElementById('panel-products'),
+        'tab-security-projects': document.getElementById('panel-security-projects')
+      };
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.setAttribute('tabindex', active ? '0' : '-1');
+            if (active) {
+              b.classList.remove('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+              b.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+              b.classList.remove('bg-secondary', 'text-on-secondary');
+              b.classList.add('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+            }
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (panels[key]) {
+              if (key === btn.id) {
+                panels[key].removeAttribute('hidden');
+              } else {
+                panels[key].setAttribute('hidden', '');
+              }
+            }
+          });
+        });
+      });
+
+      // Contact form inline feedback
+      var form = document.getElementById('contact-form');
+      var feedback = document.getElementById('form-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Album — Tilashma Neupane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#DC2626',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#B91C1C',
+        'primary-container': '#FEF2F2',
+        'on-primary-container': '#991B1B',
+        'crimson': '#DC2626',
+        'crimson-dark': '#B91C1C',
+        'secondary': '#0F172A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#F8FAFC',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tactical-grid-bg {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface-canvas text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Sticky Top Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../portfolio/Portfolio.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+        <span class="inline-flex items-center justify-center w-7 h-7 bg-secondary text-on-secondary font-label text-label-md border border-secondary group-hover:bg-primary group-hover:border-primary transition-colors duration-state-change" aria-hidden="true">&gt;_</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">tilashma<span class="text-primary">.sec</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../portfolio/Portfolio.html#projects" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Products &amp; Projects</a>
+        <a href="../portfolio/Portfolio.html#achievements" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Achievements</a>
+        <a href="../portfolio/Portfolio.html#blog" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Blog</a>
+        <a href="#top" data-design-text-token="label-md" aria-current="page" class="font-label text-label-md text-primary transition-colors duration-state-change">Album</a>
+        <a href="../portfolio/Portfolio.html#education" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Education</a>
+        <a href="../portfolio/Portfolio.html#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Contact</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-outline-variant hover:border-primary rounded-sm transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-outline-variant bg-surface px-gutter-md py-gutter-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="../portfolio/Portfolio.html#projects" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Products &amp; Projects</a>
+        <a href="../portfolio/Portfolio.html#achievements" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Achievements</a>
+        <a href="../portfolio/Portfolio.html#blog" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Blog</a>
+        <a href="#top" data-design-text-token="label-lg" aria-current="page" class="font-label text-label-lg text-primary py-gutter-xs">Album</a>
+        <a href="../portfolio/Portfolio.html#education" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface py-gutter-xs hover:text-primary">Education</a>
+        <a href="../portfolio/Portfolio.html#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-primary py-gutter-xs border-t border-outline-variant pt-gutter-sm">Contact -&gt;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Album Header & Category Filter Tabs -->
+    <section class="tactical-grid-bg border-b border-outline-variant py-12 md:py-16">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <a href="../portfolio/Portfolio.html" data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Portfolio</span>
+          </a>
+          <span id="photo-count-status" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs tabular-nums">
+            08 ARTIFACTS INDEXED
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">root@tilashma:~# ls -la /media/events --all</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+            Event Album
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Field snapshots from hackathons, offensive security briefings, CTF labs, and community technical sessions across Nepal.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="pt-gutter-xs">
+          <div role="tablist" aria-label="Event album categories" class="inline-flex flex-wrap border border-outline-variant bg-surface p-gutter-xs gap-gutter-xs">
+            <button role="tab" type="button" data-filter="all" aria-selected="true" tabindex="0" class="album-filter-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-secondary text-on-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All Events</span>
+            </button>
+            <button role="tab" type="button" data-filter="hackathons" aria-selected="false" tabindex="-1" class="album-filter-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Hackathons</span>
+            </button>
+            <button role="tab" type="button" data-filter="tech-talks" aria-selected="false" tabindex="-1" class="album-filter-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Tech Talks</span>
+            </button>
+            <button role="tab" type="button" data-filter="community" aria-selected="false" tabindex="-1" class="album-filter-btn px-gutter-sm md:px-gutter-md py-gutter-sm bg-surface text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Community</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsive Masonry Photo Grid -->
+    <section class="py-section bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl">
+        <div id="masonry-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-gutter-lg space-y-gutter-lg">
+
+          <!-- Photo 1: SHE Codes 1st Place (Hackathons) -->
+          <article data-category="hackathons" data-index="0" data-title="SHE Codes — 1st Place Team Victory" data-location="Kathmandu, NP (CSITAN × PK IT Club)" data-date="2026-09-14" data-tag="HACKATHONS" data-src="../../images/album_she_codes_win.jpg" data-desc="Team award ceremony after winning 1st Place at SHE Codes, organized by CSITAN in collaboration with PK IT Club." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: SHE Codes — 1st Place Team Victory">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-primary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-primary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSBBfEMJrPyQEUHot0wwzpUh31o-fJ5tpLcbQL34hpimjDwYS35cl52ZNRJlLEcEwKsbNxFAJOqv40yRfAMn9INv6HcJrM2_OaXV_8Vu2-vmslNLpQ_erW_L9gxETYPGfeRLLYrfUctvTRUo0ho3rO0MJ8WegK7qHQxXTX6aMF6fB-8VZw8QY6Qr7BvM-cysnUN6GLR1XbnpDrz-T2yk2j_V8GZ8qHtqyNgcd043uloIgpwN5yXK1dnic1Lss" alt="SHE Codes 1st Place Team Victory" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">HACKATHONS // 2026-09-14</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">SHE Codes — 1st Place Team Victory</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Kathmandu, NP (CSITAN × PK IT Club)</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">SHE Codes — 1st Place</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kathmandu, NP</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs tabular-nums">2026-09-14</span>
+            </div>
+          </article>
+
+          <!-- Photo 2: 24-Hour Hackathon Sprint (Hackathons, 3:4) -->
+          <article data-category="hackathons" data-index="1" data-title="24-Hour Security Architecture Sprint" data-location="Lalitpur Tech Hub, NP" data-date="2026-09-13" data-tag="HACKATHONS" data-src="../../images/album_hackathon_sprint.jpg" data-desc="Late-night architecture whiteboarding and API hardening sprint during the hackathon build phase." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: 24-Hour Security Architecture Sprint">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCR_lYmRG2ZKcaDQNXH7zuSbL-kErMICHDrGagKNt5jjp5G_oFAo4QXCIysQwUsEVn1_k488QwG31flyqTo6wmZE5mbG8xHKMorgE23D03iqCpXqm72Fe5y_dpAUS3_eh0J_Y5znxgTribrH4gMeeZ4hf6aacV6QA0P4p6E7xr-hSC82fuMBJWPV62xYiISMpdLBhpQ3molNjE8iBTAlhnPhNPKxWw9-BLBpAIImchA0DyRpMzD9AmxsURwjvbPc6s" alt="24-Hour Security Architecture Sprint" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">HACKATHONS // 2026-09-13</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">24-Hour Security Architecture Sprint</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Lalitpur Tech Hub, NP</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Security Architecture Sprint</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Lalitpur Tech Hub</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-09-13</span>
+            </div>
+          </article>
+
+          <!-- Photo 3: Offensive Recon & Network Lab Briefing (Tech Talks) -->
+          <article data-category="tech-talks" data-index="2" data-title="Offensive Recon &amp; Network Lab Briefing" data-location="Kathmandu Security Forum" data-date="2026-08-22" data-tag="TECH TALKS" data-src="../../images/album_ctf_workshop.jpg" data-desc="Live walkthrough of segmented KVM lab topologies, packet capture analysis, and lateral movement detection." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Offensive Recon &amp; Network Lab Briefing">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRBxIaK5Qzueo_Xf8jUE8l3y6H9IbDpat89aoQ1JnUfkO0FuZrC-OgxM1-9tLIy1M24tEckI9G8CxRIsk1TdtvedaghU41xdC0ZV-JI0M8XMwjri7auc7ocqtqPLhLYo_gn9YWQGxxA9bx2klEMgqc8plkU9XVeePp2oT807DXyOcOA-5wXB1YbHPvUyQHXI9gV2up2a7YSLt0VQuTGHiw6k8JR15UlkCkpUJPi0bIBwstrGoeDCULOZElXDE" alt="Offensive Recon &amp; Network Lab Briefing" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">TECH TALKS // 2026-08-22</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Offensive Recon &amp; Network Lab Briefing</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Kathmandu Security Forum</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Network Lab Briefing</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kathmandu Forum</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-08-22</span>
+            </div>
+          </article>
+
+          <!-- Photo 4: AppSec Keynote & Demo (Tech Talks) -->
+          <article data-category="tech-talks" data-index="3" data-title="Web &amp; API Exploitation Live Demo" data-location="Nepal Infosec Summit, Kathmandu" data-date="2026-07-10" data-tag="TECH TALKS" data-src="../../images/album_appsec_talk.jpg" data-desc="Stage presentation demonstrating JWT algorithm confusion vectors and automated defense validation." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Web &amp; API Exploitation Live Demo">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-primary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-primary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV9r06CG7wzFk8ALkrAz2IrmhzDfa5P7Mx8Tmb4ZpHtNyR2RQvCL5EfNKc2NRmOfeJJI2K3iINXzKEsUJ1aNmSMeWiOcROwscwOujwmiM5u2CvUnIuE2BpIUBxi87OhcwlUDjcwydpcT8VwqdpGy2NeD98KYNl6IFIzkaC0MiLnQc8remR_FwhquzVoPGVOmcgiwlyEfMRBLCd4DbWm0_MS4RE8klCZ_Q1AzCK6QYC7IMOsTYCxVNUntL3AQ" alt="Web &amp; API Exploitation Live Demo" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">TECH TALKS // 2026-07-10</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Web &amp; API Exploitation Live Demo</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Nepal Infosec Summit</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Web &amp; API Exploitation</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Infosec Summit</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-07-10</span>
+            </div>
+          </article>
+
+          <!-- Photo 5: Red-Team Terminal Demo (Hackathons, 3:4) -->
+          <article data-category="hackathons" data-index="4" data-title="Red-Team Packet Triage Booth" data-location="Bagbazar Tech Expo, NP" data-date="2026-05-19" data-tag="HACKATHONS" data-src="../../images/album_redteam_demo.jpg" data-desc="Live packet inspection and intrusion rule tuning demo during the regional cybersecurity showcase." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Red-Team Packet Triage Booth">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmiGumJv83oAjxT7B4udSV6U-7k4FvGZUFjkp1MjPA7X_vIC0eWH_orLbg2a8E44je7w40LenrBvFoh4hQen4azjCsL6H_SeU8UUBF7K4sjiw2CLXdPt0gtJyCftS24GKiGnm40STQqgm5bFIkHJ3vW7s0Ff2uDzbYUe88MhYkVawXIkhHRet0biH8KzWhqDAcgGVNLzv5oliLyQeJWgdEMfkrMJywh2aPZJPPsf_MxPFA5aVYUdGY3Wn01d8" alt="Red-Team Packet Triage Booth" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">HACKATHONS // 2026-05-19</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Red-Team Packet Triage Booth</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Bagbazar Tech Expo, NP</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Packet Triage Booth</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bagbazar Expo</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-05-19</span>
+            </div>
+          </article>
+
+          <!-- Photo 6: Field Workstation & Packet Capture Rig (Tech Talks) -->
+          <article data-category="tech-talks" data-index="5" data-title="Field Workstation &amp; Packet Capture Rig" data-location="Kathmandu Security Lab" data-date="2026-04-08" data-tag="TECH TALKS" data-src="../../images/album_hardware_lab.jpg" data-desc="Portable Linux offensive security workstation configured for isolated traffic captures and wireless recon." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Field Workstation &amp; Packet Capture Rig">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1qSKrzHi2f4-jX_Sp_Xt1dhHt3EGzARuMw5cuCYbHDY_LNtMfmjzZ_hVFIJqKafAjnWG_6z8XSDk8iiN2Mj7bjrZ7E2tqwCUOHmX3ygXGaMJuXycfyNwMshnsSgGMciyEyIchyaEns04KHpoARk-KC1GYjwOcD6kbAwnGv4Le67rfxfBXzzpv2nDKonXrqoDSlX6wdOtmRJTf3450BDSHhXWZHViMSgCaiVJ11zwdEzKARo2FpKbW_F8eLL8" alt="Field Workstation &amp; Packet Capture Rig" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">TECH TALKS // 2026-04-08</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Field Workstation &amp; Packet Capture Rig</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Kathmandu Security Lab</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Packet Capture Rig</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kathmandu Lab</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-04-08</span>
+            </div>
+          </article>
+
+          <!-- Photo 7: Linux & Networking Mentorship Circle (Community, 1:1) -->
+          <article data-category="community" data-index="6" data-title="Linux Hardening &amp; Networking Mentorship" data-location="OpenSource Nepal Meetup, Kathmandu" data-date="2026-02-15" data-tag="COMMUNITY" data-src="../../images/album_mentorship_circle.jpg" data-desc="Hands-on mentorship circle covering Linux privilege boundaries, SSH hardening, and firewall configuration." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Linux Hardening &amp; Networking Mentorship">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfvnSsUzz1pAuYwYoIu-qvSxjLMo76IN3GF9t1fseK2li0ubg8c0CrRogs_rORlOsicNQBIzmn5IITfOUoHJDJUisq4Tqz5laz9LBLM_jJco0-nkBQVGU8dSl5o394cdcv0na9YkAluyQPrkpqFOBgnJkCeCQnHTkqBQfowJwB57aSZyJsOKg2aglzWIkII57cyqVkc-Bh5a2vicfJfV0jk3ZFnqluKdKl0O2CvlZOOI6gpWjHy9WwAe9OjzNpQmfuGg" alt="Linux Hardening &amp; Networking Mentorship" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">COMMUNITY // 2026-02-15</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Linux Hardening &amp; Networking Mentorship</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">OpenSource Nepal Meetup</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Linux Hardening Circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">OpenSource Nepal</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2026-02-15</span>
+            </div>
+          </article>
+
+          <!-- Photo 8: Kathmandu Infosec & Builder Meetup (Community) -->
+          <article data-category="community" data-index="7" data-title="Kathmandu Infosec &amp; Builder Meetup" data-location="Thamel Coworking Space, NP" data-date="2025-11-28" data-tag="COMMUNITY" data-src="../../images/album_community_panel.jpg" data-desc="Collaborative evening session with local security researchers and full-stack developers reviewing open-source tooling." class="album-item break-inside-avoid group relative bg-surface border border-outline-variant hover:border-primary transition-colors duration-state-change cursor-pointer" tabindex="0" role="button" aria-label="Open photo: Kathmandu Infosec &amp; Builder Meetup">
+            <span class="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-secondary z-10" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-secondary z-10" aria-hidden="true"></span>
+            <div class="relative overflow-hidden bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPgyxwiickVIdd_qKxwiC5d_Bz2gwnjwfds5ki6xLa7oe5X8-mGAIgMAQZAKHnHs4dUVy0xHzMJz0OVXmbYIuQdfl9evtC8QOphGgmgzO_epNX-vdAIjEL0PQ-ue3mqzGT3tOUYrMiVDiQOyVicfcq-F7PbvwYETjWgfrJ3f2a1EyD5EjBTRx90WOhevuz2AuDNEg-a8Ywim0UjXeYQG0BxIBU2fEFlrYBy6GMCaCZadoMrlKPc51egHeAVJ9iXA" alt="Kathmandu Infosec &amp; Builder Meetup" class="w-full h-auto object-cover block transition-transform duration-panel-switch group-hover:scale-105">
+              <div class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute inset-x-0 bottom-0 bg-secondary text-on-secondary p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">COMMUNITY // 2025-11-28</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-secondary">Kathmandu Infosec &amp; Builder Meetup</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">Thamel Coworking Space, NP</span>
+              </div>
+            </div>
+            <div class="p-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-on-surface">Infosec &amp; Builder Meetup</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kathmandu, NP</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant bg-surface-container px-gutter-sm py-gutter-xs tabular-nums">2025-11-28</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Lightbox Modal Preview -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden bg-secondary/95 p-gutter-md md:p-gutter-xl flex items-center justify-center">
+    <div class="relative w-full max-w-4xl bg-surface border border-primary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+      <span class="pointer-events-none absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-primary" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-primary" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-primary" aria-hidden="true"></span>
+      <span class="pointer-events-none absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-primary" aria-hidden="true"></span>
+
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="lightbox-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">EVENT</span>
+          <span id="lightbox-date" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2026-09-14</span>
+        </div>
+        <button id="lightbox-close" type="button" aria-label="Close lightbox" class="inline-flex items-center justify-center w-9 h-9 bg-surface-canvas border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Lightbox Image -->
+      <div class="bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden max-h-[665px]" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+        <img id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCSBBfEMJrPyQEUHot0wwzpUh31o-fJ5tpLcbQL34hpimjDwYS35cl52ZNRJlLEcEwKsbNxFAJOqv40yRfAMn9INv6HcJrM2_OaXV_8Vu2-vmslNLpQ_erW_L9gxETYPGfeRLLYrfUctvTRUo0ho3rO0MJ8WegK7qHQxXTX6aMF6fB-8VZw8QY6Qr7BvM-cysnUN6GLR1XbnpDrz-T2yk2j_V8GZ8qHtqyNgcd043uloIgpwN5yXK1dnic1Lss" alt class="w-full h-full max-h-[665px] object-contain" data-stitch-vh="max-h-[665px]===max-h-[65vh]">
+      </div>
+
+      <!-- Lightbox Metadata & Prev/Next Controls -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pt-gutter-xs">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="lightbox-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Event Title</h2>
+          <p id="lightbox-location" data-design-text-token="label-md" class="font-label text-label-md text-primary">Location</p>
+          <p id="lightbox-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-prose">Description</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="lightbox-prev" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-surface-canvas border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            &lt;- Prev
+          </button>
+          <button id="lightbox-next" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            Next -&gt;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (Shell Parity) -->
+  <footer class="border-t-2 border-primary bg-surface-canvas">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+        © 2026 Tilashma Neupane. All rights reserved.
+      </span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="https://github.com/tilashmaneupane" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface hover:text-primary">GitHub -&gt;</a>
+        <a href="https://www.linkedin.com/in/tilashma-neupane/" target="_blank" rel="noopener noreferrer" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface hover:text-primary">LinkedIn -&gt;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.album-filter-btn');
+      var items = Array.prototype.slice.call(document.querySelectorAll('.album-item'));
+      var countStatus = document.getElementById('photo-count-status');
+      var activeFilter = 'all';
+
+      function applyFilter(filter) {
+        activeFilter = filter;
+        var visibleCount = 0;
+        items.forEach(function (item) {
+          var match = filter === 'all' || item.getAttribute('data-category') === filter;
+          item.classList.toggle('hidden', !match);
+          if (match) visibleCount++;
+        });
+        if (countStatus) {
+          var padded = visibleCount < 10 ? '0' + visibleCount : String(visibleCount);
+          countStatus.textContent = padded + ' ARTIFACTS INDEXED';
+        }
+        filterBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === filter;
+          btn.setAttribute('aria-selected', String(active));
+          btn.setAttribute('tabindex', active ? '0' : '-1');
+          if (active) {
+            btn.classList.remove('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+            btn.classList.add('bg-secondary', 'text-on-secondary');
+          } else {
+            btn.classList.remove('bg-secondary', 'text-on-secondary');
+            btn.classList.add('bg-surface', 'text-on-surface-variant', 'hover:text-on-surface');
+          }
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Lightbox logic
+      var modal = document.getElementById('lightbox-modal');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbTitle = document.getElementById('lightbox-title');
+      var lbLocation = document.getElementById('lightbox-location');
+      var lbDate = document.getElementById('lightbox-date');
+      var lbTag = document.getElementById('lightbox-tag');
+      var lbDesc = document.getElementById('lightbox-desc');
+      var closeBtn = document.getElementById('lightbox-close');
+      var prevBtn = document.getElementById('lightbox-prev');
+      var nextBtn = document.getElementById('lightbox-next');
+      var currentVisibleIndex = 0;
+
+      function getVisibleItems() {
+        return items.filter(function (el) {
+          return !el.classList.contains('hidden');
+        });
+      }
+
+      function showLightboxAt(idx) {
+        var visible = getVisibleItems();
+        if (!visible.length) return;
+        currentVisibleIndex = (idx + visible.length) % visible.length;
+        var el = visible[currentVisibleIndex];
+        lbImg.src = el.getAttribute('data-src');
+        lbImg.alt = el.getAttribute('data-title');
+        lbTitle.textContent = el.getAttribute('data-title');
+        lbLocation.textContent = el.getAttribute('data-location');
+        lbDate.textContent = el.getAttribute('data-date');
+        lbTag.textContent = el.getAttribute('data-tag');
+        lbDesc.textContent = el.getAttribute('data-desc');
+        modal.classList.remove('hidden');
+      }
+
+      items.forEach(function (el) {
+        function openSelf() {
+          var visible = getVisibleItems();
+          var idx = visible.indexOf(el);
+          showLightboxAt(idx >= 0 ? idx : 0);
+        }
+        el.addEventListener('click', openSelf);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSelf();
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          modal.classList.add('hidden');
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          showLightboxAt(currentVisibleIndex - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          showLightboxAt(currentVisibleIndex + 1);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') modal.classList.add('hidden');
+        if (e.key === 'ArrowLeft') showLightboxAt(currentVisibleIndex - 1);
+        if (e.key === 'ArrowRight') showLightboxAt(currentVisibleIndex + 1);
+      });
+    })();
+  </script>
+
+
+</body></html>
