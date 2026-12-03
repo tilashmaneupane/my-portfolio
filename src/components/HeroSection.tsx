@@ -7,16 +7,16 @@ export function HeroSection() {
     <section className="relative overflow-hidden tactical-grid-bg border-b border-outline-variant">
       {/* Subtle Packet / Radar Grid SVG Motif */}
       <svg
-        className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-30 hidden lg:block"
+        className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-30 hidden lg:block text-outline"
         viewBox="0 0 600 500"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="420" cy="240" r="90" stroke="#CBD5E1" strokeWidth="1" strokeDasharray="4 4" />
-        <circle cx="420" cy="240" r="170" stroke="#CBD5E1" strokeWidth="1" />
-        <circle cx="420" cy="240" r="250" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="6 6" />
-        <line x1="120" y1="240" x2="600" y2="240" stroke="#E2E8F0" strokeWidth="1" />
-        <line x1="420" y1="0" x2="420" y2="500" stroke="#E2E8F0" strokeWidth="1" />
+        <circle cx="420" cy="240" r="90" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
+        <circle cx="420" cy="240" r="170" stroke="currentColor" strokeWidth="1" />
+        <circle cx="420" cy="240" r="250" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="6 6" />
+        <line x1="120" y1="240" x2="600" y2="240" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />
+        <line x1="420" y1="0" x2="420" y2="500" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1" />
         <circle cx="420" cy="240" r="4" fill="#DC2626" />
         <circle cx="315" cy="145" r="3" fill="#DC2626" />
         <line x1="420" y1="240" x2="315" y2="145" stroke="#DC2626" strokeWidth="1" strokeDasharray="3 3" />

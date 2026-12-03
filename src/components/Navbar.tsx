@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile';
+import { useTheme } from '../hooks/useTheme';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -23,8 +25,10 @@ export function Navbar() {
       active ? 'text-primary' : 'text-on-surface hover:text-primary'
     }`;
 
+  const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+
   return (
-    <header className="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <header className="sticky top-0 z-40 bg-surface border-b border-outline-variant transition-colors duration-state-change">
       <div className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
         <Link
           to="/#top"
@@ -57,6 +61,19 @@ export function Navbar() {
           <Link to="/#education" className={navLinkClass(false)}>
             Education
           </Link>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="inline-flex items-center justify-center w-9 h-9 bg-surface-canvas text-on-surface border border-outline-variant hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
+
           <Link
             to="/#contact"
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface text-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change"
@@ -65,18 +82,32 @@ export function Navbar() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-outline-variant hover:border-primary rounded-sm transition-colors duration-state-change"
-        >
-          <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-            {mobileOpen ? 'close' : 'menu'}
-          </span>
-        </button>
+        <div className="md:hidden flex items-center gap-gutter-sm">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+            className="inline-flex items-center justify-center w-10 h-10 bg-surface-canvas text-on-surface border border-outline-variant hover:border-primary hover:text-primary rounded-sm transition-colors duration-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center w-10 h-10 bg-surface text-on-surface border border-outline-variant hover:border-primary rounded-sm transition-colors duration-state-change"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              {mobileOpen ? 'close' : 'menu'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (

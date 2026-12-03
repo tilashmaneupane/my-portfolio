@@ -222,7 +222,7 @@ export function AlbumPage() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightboxIndex(null);
           }}
-          className="fixed inset-0 z-50 bg-secondary/95 p-gutter-md md:p-gutter-xl flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-zinc-950/90 p-gutter-md md:p-gutter-xl flex items-center justify-center"
         >
           <div className="relative w-full max-w-4xl bg-surface border border-primary p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
             <CornerCrosshairs variant="primary" size="lg" />

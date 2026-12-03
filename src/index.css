@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-primary-container: 254 242 242;
+  --color-on-primary-container: 153 27 27;
+  --color-secondary: 15 23 42;
+  --color-on-secondary: 255 255 255;
+  --color-surface: 255 255 255;
+  --color-on-surface: 15 23 42;
+  --color-surface-canvas: 248 250 252;
+  --color-surface-container: 241 245 249;
+  --color-surface-container-high: 226 232 240;
+  --color-on-surface-variant: 71 85 105;
+  --color-outline: 203 213 225;
+  --color-outline-variant: 226 232 240;
+  --color-error: 185 28 28;
+  --color-success: 21 128 61;
+}
+
+.dark {
+  --color-primary-container: 69 10 10;
+  --color-on-primary-container: 252 165 165;
+  --color-secondary: 244 244 245;
+  --color-on-secondary: 9 9 11;
+  --color-surface: 24 24 27;
+  --color-on-surface: 244 244 245;
+  --color-surface-canvas: 9 9 11;
+  --color-surface-container: 39 39 42;
+  --color-surface-container-high: 63 63 70;
+  --color-on-surface-variant: 161 161 170;
+  --color-outline: 63 63 70;
+  --color-outline-variant: 39 39 42;
+  --color-error: 248 113 113;
+  --color-success: 74 222 128;
+}
+
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -22,4 +56,10 @@
   background-image:
     linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+}
+
+.dark .tactical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(39, 39, 42, 0.75) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 39, 42, 0.75) 1px, transparent 1px);
 }
