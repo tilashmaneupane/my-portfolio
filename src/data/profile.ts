@@ -36,7 +36,7 @@ export const educationMilestones: EducationMilestone[] = [
     id: 'bsc-csit',
     degree: 'BSc. CSIT (3rd Semester)',
     institution: 'Texas International College',
-    period: 'Enrolled: 2083 BS (2026 AD) – Present',
+    period: 'Enrolled: 2082 BS (2025 AD) – Present',
     current: true,
   },
   {
