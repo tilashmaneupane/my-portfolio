@@ -5,13 +5,15 @@ import { AlbumEvent } from '../data/album';
 interface AlbumEventCardProps {
   event: AlbumEvent;
   onSelectPhoto: (photoIndex: number) => void;
+  onBack?: () => void;
   surface?: 'surface' | 'canvas';
-  HeadingTag?: 'h2' | 'h3';
+  HeadingTag?: 'h1' | 'h2' | 'h3';
 }
 
 export function AlbumEventCard({
   event,
   onSelectPhoto,
+  onBack,
   surface = 'canvas',
   HeadingTag = 'h2',
 }: AlbumEventCardProps) {
@@ -34,6 +36,21 @@ export function AlbumEventCard({
         size="md"
       />
 
+      {onBack && (
+        <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            &lt;- Back to All Events
+          </button>
+          <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+            {String(event.photos.length).padStart(2, '0')} PHOTOS
+          </span>
+        </div>
+      )}
+
       {/* Event Header */}
       <header className="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -51,18 +68,28 @@ export function AlbumEventCard({
               <span>{event.location}</span>
             </span>
           </div>
-          <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-            {String(event.photos.length).padStart(2, '0')} PHOTOS
-          </span>
+          {!onBack && (
+            <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+              {String(event.photos.length).padStart(2, '0')} PHOTOS
+            </span>
+          )}
         </div>
 
-        <HeadingTag className="font-headline text-headline-md text-on-surface">
+        <HeadingTag className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
           {event.title}
         </HeadingTag>
 
         <p className="font-body text-body-md text-on-surface-variant max-w-prose">
           {event.caption}
         </p>
+
+        <div className="pt-gutter-xs">
+          <ShareButtons
+            title={`${event.title} (${event.date})`}
+            url={shareUrl}
+            description={event.caption}
+          />
+        </div>
       </header>
 
       {/* Responsive Photo Grid */}
@@ -93,15 +120,6 @@ export function AlbumEventCard({
           </button>
         ))}
       </div>
-
-      {/* Event Footer with Social Share Bar */}
-      <footer className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
-        <ShareButtons
-          title={`${event.title} (${event.date})`}
-          url={shareUrl}
-          description={event.caption}
-        />
-      </footer>
     </article>
   );
 }

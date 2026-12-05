@@ -1,14 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CornerCrosshairs } from './CornerCrosshairs';
-import { AlbumEventCard } from './AlbumEventCard';
-import { AlbumLightbox } from './AlbumLightbox';
+import { AlbumCompactCardContent } from './AlbumCompactCard';
 import { albumEvents } from '../data/album';
 
 export function AlbumPreviewSection() {
-  const featuredEvent = albumEvents[0] ?? null;
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
   return (
     <section id="album" className="py-section border-b border-outline-variant bg-surface-canvas">
       <div className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
@@ -28,7 +23,7 @@ export function AlbumPreviewSection() {
           </Link>
         </div>
 
-        {!featuredEvent ? (
+        {albumEvents.length === 0 ? (
           <article className="relative bg-surface border border-outline-variant p-gutter-lg md:p-gutter-xl rounded-none flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
             <CornerCrosshairs variant="secondary" size="sm" />
 
@@ -57,21 +52,20 @@ export function AlbumPreviewSection() {
             </Link>
           </article>
         ) : (
-          <AlbumEventCard
-            event={featuredEvent}
-            surface="surface"
-            HeadingTag="h3"
-            onSelectPhoto={(photoIndex) => setLightboxIndex(photoIndex)}
-          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            {albumEvents.map((event) => (
+              <Link
+                key={event.id}
+                to={`/album#${event.id}`}
+                aria-label={`Open ${event.title} (${event.photos.length} photos)`}
+                className="group relative w-full max-w-sm bg-surface border border-outline-variant hover:border-primary rounded-none flex flex-col text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <AlbumCompactCardContent event={event} HeadingTag="h3" />
+              </Link>
+            ))}
+          </div>
         )}
       </div>
-
-      <AlbumLightbox
-        event={featuredEvent}
-        photoIndex={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onSelectIndex={(nextIndex) => setLightboxIndex(nextIndex)}
-      />
     </section>
   );
 }
