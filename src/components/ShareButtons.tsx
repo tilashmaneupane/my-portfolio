@@ -10,10 +10,19 @@ export interface ShareButtonsProps {
   url?: string;
 }
 
-const SHARE_ENDPOINT_BASE = 'https://tilashmaneupane.com.np/api/share';
+const DEFAULT_ORIGIN = 'https://tilashmaneupane.com.np';
+
+export function normalizeShareId(id: string): string {
+  return id.replace(/^event-/, '').replace(/^achievement-/, '').replace(/^blog-/, '');
+}
 
 export function buildShareUrl(type: ShareContentType, id: string): string {
-  return `${SHARE_ENDPOINT_BASE}?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : DEFAULT_ORIGIN;
+  const cleanId = normalizeShareId(id);
+  return `${origin}/api/share?type=${encodeURIComponent(type)}&id=${encodeURIComponent(cleanId)}&v=2`;
 }
 
 async function copyText(text: string): Promise<boolean> {
