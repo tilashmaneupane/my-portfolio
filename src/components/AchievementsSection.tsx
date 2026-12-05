@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CornerCrosshairs } from './CornerCrosshairs';
+import { ShareButtons } from './ShareButtons';
 import { AchievementItem, achievements } from '../data/achievements';
 
 function AchievementPhotoFrame({
@@ -63,58 +64,73 @@ export function AchievementsSection() {
         </div>
 
         <div className="flex flex-col gap-gutter-lg">
-          {achievements.map((item) => (
-            <article
-              key={item.id}
-              className="relative bg-surface border border-primary p-gutter-lg md:p-gutter-xl rounded-none grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center"
-            >
-              <CornerCrosshairs variant="primary" size="lg" />
+          {achievements.map((item) => {
+            const shareUrl =
+              typeof window !== 'undefined'
+                ? `${window.location.origin}/#achievement-${item.id}`
+                : `/#achievement-${item.id}`;
 
-              <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-                <div className="flex items-start gap-gutter-md">
-                  <div className="w-12 h-12 shrink-0 bg-primary text-on-primary flex items-center justify-center rounded-sm">
-                    <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-                      emoji_events
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-gutter-sm">
-                    <div className="flex flex-wrap items-center gap-gutter-sm">
-                      <span className="font-label text-label-md text-on-primary bg-primary px-gutter-sm py-gutter-xs">
-                        {item.badge.toUpperCase()}
-                      </span>
-                      <span className="font-label text-label-md text-on-surface-variant">
-                        {item.team}
+            return (
+              <article
+                key={item.id}
+                id={`achievement-${item.id}`}
+                className="scroll-mt-20 relative bg-surface border border-primary p-gutter-lg md:p-gutter-xl rounded-none grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center"
+              >
+                <CornerCrosshairs variant="primary" size="lg" />
+
+                <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+                  <div className="flex items-start gap-gutter-md">
+                    <div className="w-12 h-12 shrink-0 bg-primary text-on-primary flex items-center justify-center rounded-sm">
+                      <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
+                        emoji_events
                       </span>
                     </div>
-                    <h3 className="font-headline text-headline-md text-on-surface">
-                      {item.title}
-                    </h3>
+                    <div className="flex flex-col gap-gutter-sm">
+                      <div className="flex flex-wrap items-center gap-gutter-sm">
+                        <span className="font-label text-label-md text-on-primary bg-primary px-gutter-sm py-gutter-xs">
+                          {item.badge.toUpperCase()}
+                        </span>
+                        <span className="font-label text-label-md text-on-surface-variant">
+                          {item.team}
+                        </span>
+                      </div>
+                      <h3 className="font-headline text-headline-md text-on-surface">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="font-body text-body-md text-on-surface-variant max-w-prose">
+                    {item.description}
+                  </p>
+
+                  <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-md">
+                    <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+                      <span className="font-label text-label-sm text-on-surface-variant">
+                        {item.organizers}
+                      </span>
+                      <span className="font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
+                        {item.languageTag}
+                      </span>
+                    </div>
+                    <ShareButtons
+                      title={`${item.badge}: ${item.title} — ${item.team}`}
+                      url={shareUrl}
+                      description={item.description}
+                    />
                   </div>
                 </div>
 
-                <p className="font-body text-body-md text-on-surface-variant max-w-prose">
-                  {item.description}
-                </p>
-
-                <div className="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
-                  <span className="font-label text-label-sm text-on-surface-variant">
-                    {item.organizers}
-                  </span>
-                  <span className="font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
-                    {item.languageTag}
-                  </span>
+                {/* Horizontal Landscape Photo Frame with Lightbox */}
+                <div className="lg:col-span-6">
+                  <AchievementPhotoFrame
+                    item={item}
+                    onExpand={(selected) => setLightboxItem(selected)}
+                  />
                 </div>
-              </div>
-
-              {/* Horizontal Landscape Photo Frame with Lightbox */}
-              <div className="lg:col-span-6">
-                <AchievementPhotoFrame
-                  item={item}
-                  onExpand={(selected) => setLightboxItem(selected)}
-                />
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 

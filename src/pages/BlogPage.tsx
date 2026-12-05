@@ -3,15 +3,25 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { CornerCrosshairs } from '../components/CornerCrosshairs';
+import { ShareButtons } from '../components/ShareButtons';
 import { BlogPost, BlogTopic, blogs, blogTopics } from '../data/blogs';
+
+function getBlogShareUrl(post: BlogPost): string {
+  const slug = post.slug ?? post.id;
+  return typeof window !== 'undefined'
+    ? `${window.location.origin}/blog?post=${slug}`
+    : `/blog?post=${slug}`;
+}
 
 function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [post.id]);
 
+  const shareUrl = getBlogShareUrl(post);
+
   return (
-    <article className="py-12 md:py-16 bg-surface">
+    <article id={post.id} className="py-12 md:py-16 bg-surface">
       <div className="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
           <button
@@ -37,6 +47,7 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
             {post.title}
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant">{post.lead}</p>
+          <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
         </header>
 
         <div className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg font-body text-body-md text-on-surface leading-relaxed">
@@ -65,6 +76,17 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
             </div>
           ))}
         </div>
+
+        <footer className="border-t border-outline-variant pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change cursor-pointer"
+          >
+            &lt;- All Articles
+          </button>
+        </footer>
       </div>
     </article>
   );
@@ -81,7 +103,10 @@ export function BlogPage() {
 
   const selectedPostId = searchParams.get('post');
   const activePost = useMemo(
-    () => (selectedPostId ? blogs.find((p) => p.id === selectedPostId) ?? null : null),
+    () =>
+      selectedPostId
+        ? blogs.find((p) => p.slug === selectedPostId || p.id === selectedPostId) ?? null
+        : null,
     [selectedPostId]
   );
 
@@ -103,8 +128,8 @@ export function BlogPage() {
 
   const countLabel = `${String(filteredPosts.length).padStart(2, '0')} ARTICLES INDEXED`;
 
-  const openPost = (id: string) => {
-    setSearchParams({ post: id });
+  const openPost = (post: BlogPost) => {
+    setSearchParams({ post: post.slug ?? post.id });
   };
 
   const closePost = () => {
@@ -228,14 +253,19 @@ export function BlogPage() {
                       {featuredPost.excerpt}
                     </p>
 
-                    <div className="pt-gutter-xs">
+                    <div className="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
                       <button
                         type="button"
-                        onClick={() => openPost(featuredPost.id)}
+                        onClick={() => openPost(featuredPost)}
                         className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover rounded-sm transition-colors duration-state-change cursor-pointer"
                       >
                         <span className="font-label text-label-lg">Read Article -&gt;</span>
                       </button>
+                      <ShareButtons
+                        title={featuredPost.title}
+                        url={getBlogShareUrl(featuredPost)}
+                        description={featuredPost.excerpt}
+                      />
                     </div>
                   </article>
                 </div>
@@ -274,13 +304,14 @@ export function BlogPage() {
                     {filteredPosts.map((post) => (
                       <article
                         key={post.id}
+                        id={post.id}
                         tabIndex={0}
                         role="button"
-                        onClick={() => openPost(post.id)}
+                        onClick={() => openPost(post)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            openPost(post.id);
+                            openPost(post);
                           }
                         }}
                         className="group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer"
@@ -304,7 +335,14 @@ export function BlogPage() {
                           </header>
                           <p className="font-body text-body-md text-on-surface-variant">{post.excerpt}</p>
                         </div>
-                        <span className="font-label text-label-md text-primary">Read Article -&gt;</span>
+                        <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+                          <span className="font-label text-label-md text-primary">Read Article -&gt;</span>
+                          <ShareButtons
+                            title={post.title}
+                            url={getBlogShareUrl(post)}
+                            description={post.excerpt}
+                          />
+                        </div>
                       </article>
                     ))}
                   </div>

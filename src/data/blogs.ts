@@ -9,6 +9,7 @@ export interface BlogSection {
 
 export interface BlogPost {
   id: string;
+  slug?: string;
   topic: BlogTopic;
   date: string;
   readTime: string;
@@ -34,6 +35,7 @@ export const blogs: BlogPost[] = [];
 // Template for adding future blog posts & write-ups:
 {
   id: 'unique-post-slug',
+  slug: 'unique-post-slug',
   topic: 'Offensive Security', // 'Offensive Security' | 'Linux' | 'Web Dev' | 'Write-ups'
   date: 'YYYY-MM-DD',
   readTime: '5 MIN READ',

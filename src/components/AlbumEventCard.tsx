@@ -1,4 +1,5 @@
 import { CornerCrosshairs } from './CornerCrosshairs';
+import { ShareButtons } from './ShareButtons';
 import { AlbumEvent } from '../data/album';
 
 interface AlbumEventCardProps {
@@ -18,10 +19,15 @@ export function AlbumEventCard({
   const tileBg = surface === 'surface' ? 'bg-surface-canvas' : 'bg-surface';
   const gridColsClass =
     event.photos.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
+  const shareUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/album#${event.id}`
+      : `/album#${event.id}`;
 
   return (
     <article
-      className={`relative ${cardBg} border border-outline-variant p-gutter-lg md:p-gutter-xl rounded-none flex flex-col gap-gutter-lg`}
+      id={`event-${event.id}`}
+      className={`scroll-mt-20 relative ${cardBg} border border-outline-variant p-gutter-lg md:p-gutter-xl rounded-none flex flex-col gap-gutter-lg`}
     >
       <CornerCrosshairs
         variant={event.highlightCorner ? 'primary' : 'secondary'}
@@ -87,6 +93,15 @@ export function AlbumEventCard({
           </button>
         ))}
       </div>
+
+      {/* Event Footer with Social Share Bar */}
+      <footer className="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <ShareButtons
+          title={`${event.title} (${event.date})`}
+          url={shareUrl}
+          description={event.caption}
+        />
+      </footer>
     </article>
   );
 }

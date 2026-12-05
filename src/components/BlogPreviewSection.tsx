@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CornerCrosshairs } from './CornerCrosshairs';
+import { ShareButtons } from './ShareButtons';
 import { blogs } from '../data/blogs';
 
 export function BlogPreviewSection() {
@@ -51,34 +52,47 @@ export function BlogPreviewSection() {
           </article>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            {previewPosts.map((post) => (
-              <Link
-                key={post.id}
-                to={`/blog?post=${post.id}`}
-                className="group h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change"
-              >
-                <div className="flex flex-col gap-gutter-md">
-                  <header className="flex flex-col gap-gutter-sm">
-                    <div className="flex items-center justify-between gap-gutter-sm">
-                      <span className="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">
-                        {post.topic.toUpperCase()}
-                      </span>
+            {previewPosts.map((post) => {
+              const slug = post.slug ?? post.id;
+              const shareUrl =
+                typeof window !== 'undefined'
+                  ? `${window.location.origin}/blog?post=${slug}`
+                  : `/blog?post=${slug}`;
+
+              return (
+                <article
+                  key={post.id}
+                  className="group h-full bg-surface-canvas border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change"
+                >
+                  <Link to={`/blog?post=${slug}`} className="flex flex-col gap-gutter-md flex-1">
+                    <header className="flex flex-col gap-gutter-sm">
+                      <div className="flex items-center justify-between gap-gutter-sm">
+                        <span className="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">
+                          {post.topic.toUpperCase()}
+                        </span>
+                        <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+                          {post.readTime}
+                        </span>
+                      </div>
                       <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                        {post.readTime}
+                        {post.date}
                       </span>
-                    </div>
-                    <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                      {post.date}
+                      <h3 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                        {post.title}
+                      </h3>
+                    </header>
+                    <p className="font-body text-body-md text-on-surface-variant">{post.excerpt}</p>
+                    <span className="font-label text-label-md text-primary mt-auto">
+                      Read Article -&gt;
                     </span>
-                    <h3 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
-                      {post.title}
-                    </h3>
-                  </header>
-                  <p className="font-body text-body-md text-on-surface-variant">{post.excerpt}</p>
-                </div>
-                <span className="font-label text-label-md text-primary">Read Article -&gt;</span>
-              </Link>
-            ))}
+                  </Link>
+
+                  <div className="pt-gutter-sm border-t border-outline-variant">
+                    <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </div>

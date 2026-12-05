@@ -7,7 +7,8 @@ export function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const targetId = hash.replace('#', '');
-      const el = document.getElementById(targetId);
+      const el =
+        document.getElementById(targetId) ?? document.getElementById(`event-${targetId}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
         return;
