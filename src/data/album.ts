@@ -1,9 +1,15 @@
-export type AlbumCategory = 'tech-event' | 'hackathons' | 'tech-talks' | 'community';
+export type AlbumCategory =
+  | 'tech-event'
+  | 'competition'
+  | 'hackathons'
+  | 'tech-talks'
+  | 'community';
 
 export interface AlbumPhoto {
   id: string;
   imageUrl: string;
   alt: string;
+  objectPositionClass?: string;
 }
 
 export interface AlbumEvent {
@@ -21,6 +27,7 @@ export interface AlbumEvent {
 export const albumCategories: { id: 'all' | AlbumCategory; label: string }[] = [
   { id: 'all', label: 'All Events' },
   { id: 'tech-event', label: 'Tech Event' },
+  { id: 'competition', label: 'Competition' },
   { id: 'hackathons', label: 'Hackathons' },
   { id: 'tech-talks', label: 'Tech Talks' },
   { id: 'community', label: 'Community' },
@@ -57,6 +64,35 @@ export const albumEvents: AlbumEvent[] = [
         id: 'google-io-recap-2026-4',
         imageUrl: '/images/album/google-io-recap-2026-4.jpg',
         alt: 'Google Developer Groups Kathmandu Human Bingo networking game card',
+      },
+    ],
+  },
+  {
+    id: 'she-codes-2026',
+    title: 'SHE Codes 2026',
+    date: '2026',
+    category: 'competition',
+    tag: 'Competition // 1st Place',
+    location: 'Kathmandu, Nepal',
+    caption:
+      'Winning 1st place with Team Code Red at the SHE Codes logical problem-solving competition organized by CSITAN in collaboration with PK IT Club.',
+    highlightCorner: true,
+    photos: [
+      {
+        id: 'she-codes-2026-1',
+        imageUrl: '/images/album/she-codes-2026-1.jpg',
+        alt: 'SHE Codes 2026 participants and winners holding certificates in Kathmandu, Nepal',
+      },
+      {
+        id: 'she-codes-2026-2',
+        imageUrl: '/images/album/she-codes-2026-2.jpg',
+        alt: 'Team Code Red collaborating on logical problem-solving challenges at SHE Codes 2026',
+        objectPositionClass: 'object-[50%_28%]',
+      },
+      {
+        id: 'she-codes-2026-3',
+        imageUrl: '/images/album/she-codes-2026-3.jpg',
+        alt: 'SHE Codes 2026 1st place Certificates of Excellence and winner prizes for Team Code Red',
       },
     ],
   },

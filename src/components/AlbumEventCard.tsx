@@ -16,6 +16,8 @@ export function AlbumEventCard({
 }: AlbumEventCardProps) {
   const cardBg = surface === 'surface' ? 'bg-surface' : 'bg-surface-canvas';
   const tileBg = surface === 'surface' ? 'bg-surface-canvas' : 'bg-surface';
+  const gridColsClass =
+    event.photos.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
 
   return (
     <article
@@ -57,8 +59,8 @@ export function AlbumEventCard({
         </p>
       </header>
 
-      {/* Responsive 2x2 Photo Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md md:gap-gutter-lg">
+      {/* Responsive Photo Grid */}
+      <div className={`grid ${gridColsClass} gap-gutter-md md:gap-gutter-lg`}>
         {event.photos.map((photo, idx) => (
           <button
             key={photo.id}
@@ -71,7 +73,7 @@ export function AlbumEventCard({
               <img
                 src={photo.imageUrl}
                 alt={photo.alt}
-                className="w-full h-full object-cover object-center block transition-transform duration-panel-switch group-hover:scale-[1.03]"
+                className={`w-full h-full object-cover ${photo.objectPositionClass ?? 'object-center'} block transition-transform duration-panel-switch group-hover:scale-[1.03]`}
               />
               <span className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute bottom-2 right-2 inline-flex items-center gap-gutter-xs bg-zinc-950/90 text-white px-gutter-sm py-gutter-xs font-label text-label-sm">
                 <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
