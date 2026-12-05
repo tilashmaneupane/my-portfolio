@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "remotion:studio": "remotion studio remotion/index.ts",
+    "remotion:render": "remotion render remotion/index.ts InstaPromo public/insta-promo.mp4"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -14,11 +16,14 @@
     "react-router-dom": "^7.1.5"
   },
   "devDependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
+    "remotion": "^4.0.548",
     "tailwindcss": "^3.4.17",
     "typescript": "~5.7.2"
   }
