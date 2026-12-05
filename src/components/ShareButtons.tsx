@@ -22,7 +22,7 @@ export function buildShareUrl(type: ShareContentType, id: string): string {
       ? window.location.origin
       : DEFAULT_ORIGIN;
   const cleanId = normalizeShareId(id);
-  return `${origin}/api/share?type=${encodeURIComponent(type)}&id=${encodeURIComponent(cleanId)}&v=2`;
+  return `${origin}/api/share?type=${encodeURIComponent(type)}&id=${encodeURIComponent(cleanId)}&v=3`;
 }
 
 async function copyText(text: string): Promise<boolean> {
