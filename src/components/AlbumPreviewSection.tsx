@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CornerCrosshairs } from './CornerCrosshairs';
-import { albumPhotos } from '../data/album';
+import { AlbumEventCard } from './AlbumEventCard';
+import { AlbumLightbox } from './AlbumLightbox';
+import { albumEvents } from '../data/album';
 
 export function AlbumPreviewSection() {
-  const previewItems = albumPhotos.slice(0, 4);
+  const featuredEvent = albumEvents[0] ?? null;
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <section id="album" className="py-section border-b border-outline-variant bg-surface-canvas">
@@ -24,7 +28,7 @@ export function AlbumPreviewSection() {
           </Link>
         </div>
 
-        {previewItems.length === 0 ? (
+        {!featuredEvent ? (
           <article className="relative bg-surface border border-outline-variant p-gutter-lg md:p-gutter-xl rounded-none flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
             <CornerCrosshairs variant="secondary" size="sm" />
 
@@ -53,37 +57,21 @@ export function AlbumPreviewSection() {
             </Link>
           </article>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
-            {previewItems.map((photo, idx) => {
-              const isWide = idx === 0 || idx === 3;
-              return (
-                <figure
-                  key={photo.id}
-                  className={`${isWide ? 'md:col-span-7' : 'md:col-span-5'} bg-surface border border-outline-variant flex flex-col`}
-                >
-                  <img
-                    src={photo.imageUrl}
-                    alt={photo.title}
-                    className={`w-full ${idx < 2 ? 'h-64' : 'h-56'} object-cover`}
-                  />
-                  <figcaption className="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
-                    <span className="font-body text-body-sm text-on-surface font-medium">
-                      {photo.title}
-                    </span>
-                    <span
-                      className={`font-label text-label-sm tabular-nums ${
-                        photo.highlightCorner ? 'text-primary' : 'text-on-surface-variant'
-                      }`}
-                    >
-                      {photo.year}
-                    </span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
+          <AlbumEventCard
+            event={featuredEvent}
+            surface="surface"
+            HeadingTag="h3"
+            onSelectPhoto={(photoIndex) => setLightboxIndex(photoIndex)}
+          />
         )}
       </div>
+
+      <AlbumLightbox
+        event={featuredEvent}
+        photoIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelectIndex={(nextIndex) => setLightboxIndex(nextIndex)}
+      />
     </section>
   );
 }
