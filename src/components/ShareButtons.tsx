@@ -1,9 +1,19 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react';
 
+export type ShareContentType = 'event' | 'achievement' | 'blog';
+
 export interface ShareButtonsProps {
+  type: ShareContentType;
+  id: string;
   title: string;
-  url: string;
   description?: string;
+  url?: string;
+}
+
+const SHARE_ENDPOINT_BASE = 'https://tilashmaneupane.com.np/api/share';
+
+export function buildShareUrl(type: ShareContentType, id: string): string {
+  return `${SHARE_ENDPOINT_BASE}?type=${encodeURIComponent(type)}&id=${encodeURIComponent(id)}`;
 }
 
 async function copyText(text: string): Promise<boolean> {
@@ -33,11 +43,13 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function ShareButtons({ title, url, description }: ShareButtonsProps) {
+export function ShareButtons({ type, id, title, description, url }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const [igNotice, setIgNotice] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
   const igTimerRef = useRef<number | null>(null);
+
+  const resolvedUrl = url ?? buildShareUrl(type, id);
 
   useEffect(() => {
     return () => {
@@ -48,13 +60,13 @@ export function ShareButtons({ title, url, description }: ShareButtonsProps) {
 
   const handleFacebook = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(resolvedUrl)}`;
     const width = 600;
     const height = 400;
     const left = Math.round((window.screen.width - width) / 2);
     const top = Math.round((window.screen.height - height) / 2);
     window.open(
-      shareUrl,
+      facebookUrl,
       'facebook-share-dialog',
       `width=${width},height=${height},left=${left},top=${top},noopener,noreferrer`
     );
@@ -72,7 +84,7 @@ export function ShareButtons({ title, url, description }: ShareButtonsProps) {
         await navigator.share({
           title,
           text: description ? `${title} — ${description}` : title,
-          url,
+          url: resolvedUrl,
         });
         return;
       } catch (err) {
@@ -82,7 +94,7 @@ export function ShareButtons({ title, url, description }: ShareButtonsProps) {
       }
     }
 
-    await copyText(`${title} — ${url}`);
+    await copyText(`${title} — ${resolvedUrl}`);
     setIgNotice(true);
     if (igTimerRef.current !== null) window.clearTimeout(igTimerRef.current);
     igTimerRef.current = window.setTimeout(() => setIgNotice(false), 2600);
@@ -91,7 +103,7 @@ export function ShareButtons({ title, url, description }: ShareButtonsProps) {
 
   const handleCopyLink = async (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    await copyText(url);
+    await copyText(resolvedUrl);
     setCopied(true);
     if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);

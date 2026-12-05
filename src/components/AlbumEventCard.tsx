@@ -21,10 +21,6 @@ export function AlbumEventCard({
   const tileBg = surface === 'surface' ? 'bg-surface-canvas' : 'bg-surface';
   const gridColsClass =
     event.photos.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2';
-  const shareUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/album#${event.id}`
-      : `/album#${event.id}`;
 
   return (
     <article
@@ -85,8 +81,9 @@ export function AlbumEventCard({
 
         <div className="pt-gutter-xs">
           <ShareButtons
+            type="event"
+            id={event.id}
             title={`${event.title} (${event.date})`}
-            url={shareUrl}
             description={event.caption}
           />
         </div>

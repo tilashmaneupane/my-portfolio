@@ -6,19 +6,12 @@ import { CornerCrosshairs } from '../components/CornerCrosshairs';
 import { ShareButtons } from '../components/ShareButtons';
 import { BlogPost, BlogTopic, blogs, blogTopics } from '../data/blogs';
 
-function getBlogShareUrl(post: BlogPost): string {
-  const slug = post.slug ?? post.id;
-  return typeof window !== 'undefined'
-    ? `${window.location.origin}/blog?post=${slug}`
-    : `/blog?post=${slug}`;
-}
-
 function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [post.id]);
 
-  const shareUrl = getBlogShareUrl(post);
+  const shareId = post.slug ?? post.id;
 
   return (
     <article id={post.id} className="py-12 md:py-16 bg-surface">
@@ -47,7 +40,12 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
             {post.title}
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant">{post.lead}</p>
-          <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
+          <ShareButtons
+            type="blog"
+            id={shareId}
+            title={post.title}
+            description={post.excerpt}
+          />
         </header>
 
         <div className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg font-body text-body-md text-on-surface leading-relaxed">
@@ -78,7 +76,12 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
         </div>
 
         <footer className="border-t border-outline-variant pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
-          <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
+          <ShareButtons
+            type="blog"
+            id={shareId}
+            title={post.title}
+            description={post.excerpt}
+          />
           <button
             type="button"
             onClick={onBack}
@@ -262,8 +265,9 @@ export function BlogPage() {
                         <span className="font-label text-label-lg">Read Article -&gt;</span>
                       </button>
                       <ShareButtons
+                        type="blog"
+                        id={featuredPost.slug ?? featuredPost.id}
                         title={featuredPost.title}
-                        url={getBlogShareUrl(featuredPost)}
                         description={featuredPost.excerpt}
                       />
                     </div>
@@ -338,8 +342,9 @@ export function BlogPage() {
                         <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
                           <span className="font-label text-label-md text-primary">Read Article -&gt;</span>
                           <ShareButtons
+                            type="blog"
+                            id={post.slug ?? post.id}
                             title={post.title}
-                            url={getBlogShareUrl(post)}
                             description={post.excerpt}
                           />
                         </div>

@@ -16,6 +16,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   lead: string;
+  coverImage?: string;
   searchKeywords: string;
   featured?: boolean;
   sections: BlogSection[];

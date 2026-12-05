@@ -54,10 +54,6 @@ export function BlogPreviewSection() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             {previewPosts.map((post) => {
               const slug = post.slug ?? post.id;
-              const shareUrl =
-                typeof window !== 'undefined'
-                  ? `${window.location.origin}/blog?post=${slug}`
-                  : `/blog?post=${slug}`;
 
               return (
                 <article
@@ -88,7 +84,12 @@ export function BlogPreviewSection() {
                   </Link>
 
                   <div className="pt-gutter-sm border-t border-outline-variant">
-                    <ShareButtons title={post.title} url={shareUrl} description={post.excerpt} />
+                    <ShareButtons
+                      type="blog"
+                      id={slug}
+                      title={post.title}
+                      description={post.excerpt}
+                    />
                   </div>
                 </article>
               );

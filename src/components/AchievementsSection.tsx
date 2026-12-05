@@ -64,13 +64,7 @@ export function AchievementsSection() {
         </div>
 
         <div className="flex flex-col gap-gutter-lg">
-          {achievements.map((item) => {
-            const shareUrl =
-              typeof window !== 'undefined'
-                ? `${window.location.origin}/#achievement-${item.id}`
-                : `/#achievement-${item.id}`;
-
-            return (
+          {achievements.map((item) => (
               <article
                 key={item.id}
                 id={`achievement-${item.id}`}
@@ -114,8 +108,9 @@ export function AchievementsSection() {
                       </span>
                     </div>
                     <ShareButtons
+                      type="achievement"
+                      id={item.id}
                       title={`${item.badge}: ${item.title} — ${item.team}`}
-                      url={shareUrl}
                       description={item.description}
                     />
                   </div>
@@ -129,8 +124,7 @@ export function AchievementsSection() {
                   />
                 </div>
               </article>
-            );
-          })}
+            ))}
         </div>
       </div>
 
