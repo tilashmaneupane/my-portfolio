@@ -7,6 +7,12 @@ import { AlbumCompactCard } from '../components/AlbumCompactCard';
 import { AlbumEventCard } from '../components/AlbumEventCard';
 import { AlbumLightbox } from '../components/AlbumLightbox';
 import { AlbumCategory, albumCategories, albumEvents } from '../data/album';
+import { useRouteSeo } from '../hooks/useRouteSeo';
+
+const ALBUM_BREADCRUMBS = [
+  { name: 'Home', url: 'https://tilashmaneupane.com.np/' },
+  { name: 'Event Album', url: 'https://tilashmaneupane.com.np/album' },
+];
 
 export function AlbumPage() {
   const { hash } = useLocation();
@@ -25,11 +31,16 @@ export function AlbumPage() {
     [selectedEventId]
   );
 
-  useEffect(() => {
-    document.title = selectedEvent
+  useRouteSeo({
+    title: selectedEvent
       ? `${selectedEvent.title} — Event Album — Tilashma Neupane`
-      : 'Event Album — Tilashma Neupane';
-  }, [selectedEvent]);
+      : 'Event Album — Tilashma Neupane',
+    canonicalUrl: 'https://tilashmaneupane.com.np/album',
+    description: selectedEvent
+      ? selectedEvent.caption
+      : 'Event album by Tilashma Neupane featuring photos from tech events, hackathons, competitions, and community sessions in Nepal.',
+    breadcrumbs: ALBUM_BREADCRUMBS,
+  });
 
   useEffect(() => {
     setLightboxIndex(null);

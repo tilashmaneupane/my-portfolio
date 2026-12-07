@@ -5,6 +5,12 @@ import { Footer } from '../components/Footer';
 import { CornerCrosshairs } from '../components/CornerCrosshairs';
 import { ShareButtons } from '../components/ShareButtons';
 import { BlogPost, BlogTopic, blogs, blogTopics } from '../data/blogs';
+import { useRouteSeo } from '../hooks/useRouteSeo';
+
+const BLOG_BREADCRUMBS = [
+  { name: 'Home', url: 'https://tilashmaneupane.com.np/' },
+  { name: 'Blog', url: 'https://tilashmaneupane.com.np/blog' },
+];
 
 function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }) {
   useEffect(() => {
@@ -100,10 +106,6 @@ export function BlogPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTopic, setActiveTopic] = useState<'all' | BlogTopic>('all');
 
-  useEffect(() => {
-    document.title = 'Technical Blog — Tilashma Neupane';
-  }, []);
-
   const selectedPostId = searchParams.get('post');
   const activePost = useMemo(
     () =>
@@ -112,6 +114,17 @@ export function BlogPage() {
         : null,
     [selectedPostId]
   );
+
+  useRouteSeo({
+    title: activePost
+      ? `${activePost.title} — Technical Blog — Tilashma Neupane`
+      : 'Technical Blog — Tilashma Neupane',
+    canonicalUrl: 'https://tilashmaneupane.com.np/blog',
+    description: activePost
+      ? activePost.excerpt
+      : 'Technical blog and write-ups by Tilashma Neupane covering cybersecurity, isolated Linux labs, AppSec hardening, and web development.',
+    breadcrumbs: BLOG_BREADCRUMBS,
+  });
 
   const featuredPost = useMemo(
     () => blogs.find((p) => p.featured) ?? blogs[0] ?? null,

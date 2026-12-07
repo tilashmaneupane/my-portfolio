@@ -103,6 +103,8 @@ export function AlbumEventCard({
               <img
                 src={photo.imageUrl}
                 alt={photo.alt}
+                loading="lazy"
+                decoding="async"
                 className={`w-full h-full object-cover ${photo.objectPositionClass ?? 'object-center'} block transition-transform duration-panel-switch group-hover:scale-[1.03]`}
               />
               <span className="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change absolute bottom-2 right-2 inline-flex items-center gap-gutter-xs bg-zinc-950/90 text-white px-gutter-sm py-gutter-xs font-label text-label-sm">

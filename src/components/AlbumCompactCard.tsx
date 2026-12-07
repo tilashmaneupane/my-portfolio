@@ -32,6 +32,8 @@ export function AlbumCompactCardContent({
           <img
             src={coverPhoto.imageUrl}
             alt={coverPhoto.alt}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center block transition-transform duration-panel-switch group-hover:scale-[1.03]"
           />
         )}

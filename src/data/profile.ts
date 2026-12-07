@@ -16,7 +16,7 @@ export const profile = {
   brandName: 'Tilashma Neupane',
   statusBadge: '[ STATUS: CYBERSECURITY & DEVELOPMENT ]',
   name: 'Tilashma Neupane',
-  bio: 'Cybersecurity learner and developer building core foundations in systems and logic programming with C and C++, frontend web development with HTML and CSS, and isolated Linux virtualized lab environments. Focused on understanding how systems and networks operate under the hood while working toward secure, resilient full-stack builds.',
+  bio: 'Tilashma Neupane is a BSc. CSIT student, web developer, and cybersecurity enthusiast in Nepal building foundations in systems and logic programming with C and C++, modern web development, and isolated Linux virtualized lab environments. Focused on understanding how systems and networks operate under the hood while crafting secure, resilient full-stack builds.',
   locationLabel: 'KATHMANDU, NP // UTC+05:45',
   githubUrl: 'https://github.com/tilashmaneupane',
   linkedinUrl: 'https://www.linkedin.com/in/tilashma-neupane/',
