@@ -159,6 +159,14 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
                 </ul>
               )}
 
+              {section.orderedList && (
+                <ol className="list-decimal pl-gutter-lg flex flex-col gap-gutter-sm text-on-surface-variant leading-relaxed">
+                  {section.orderedList.map((item, oIdx) => (
+                    <li key={oIdx}>{renderBlogInlineText(item)}</li>
+                  ))}
+                </ol>
+              )}
+
               {section.afterParagraphs?.map((para, aIdx) => (
                 <p
                   key={aIdx}

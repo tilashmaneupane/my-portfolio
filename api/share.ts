@@ -44,6 +44,16 @@ const ITEMS: Record<string, ShareMetaItem> = {
     path: '/blog?post=building-photo-studio-desktop-software',
     ogType: 'article',
   },
+  'blog:understanding-the-how-backend-and-auto-updates': {
+    title:
+      'Understanding the "How": What Building the Backend and Auto-Updates Actually Taught Me | Tilashma Neupane',
+    description:
+      'Moving past AI-generated code to actually understand PostgreSQL, Supabase RLS, SECURITY DEFINER functions, and Tauri v2 auto-updates via GitHub Releases.',
+    image: 'https://tilashmaneupane.com.np/images/blog/backend-auto-updates-cover.jpg',
+    fallbackImage: DEFAULT_FALLBACK_IMAGE,
+    path: '/blog?post=understanding-the-how-backend-and-auto-updates',
+    ogType: 'article',
+  },
 };
 
 const DEFAULT_ITEM: ShareMetaItem = {

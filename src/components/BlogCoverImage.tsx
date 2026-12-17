@@ -39,7 +39,7 @@ export function BlogCoverImage({
               {topic}
             </span>
             <span className="font-label text-label-sm text-on-surface-variant">
-              PHOTO STUDIO // TAURI v2
+              TECHNICAL BLOG
             </span>
           </div>
           <div className="flex items-end justify-between gap-gutter-md">
