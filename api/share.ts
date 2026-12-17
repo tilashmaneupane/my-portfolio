@@ -2,8 +2,13 @@ interface ShareMetaItem {
   title: string;
   description: string;
   image: string;
+  fallbackImage?: string;
   path: string;
+  ogType?: 'website' | 'article';
 }
+
+const DEFAULT_FALLBACK_IMAGE =
+  'https://tilashmaneupane.com.np/images/achievements/she-codes.jpg';
 
 const ITEMS: Record<string, ShareMetaItem> = {
   'achievement:she-codes': {
@@ -12,6 +17,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
       'Earned 1st place with Team Code Red in the SHE Codes logical problem-solving competition organized by CSITAN & PK IT Club.',
     image: 'https://tilashmaneupane.com.np/images/achievements/she-codes.jpg',
     path: '/#achievement-she-codes',
+    ogType: 'website',
   },
   'event:google-io-recap-2026': {
     title: 'Google I/O Recap 2026 | Tilashma Neupane',
@@ -19,6 +25,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
       'Attending Google I/O Recap 2026 — exploring new developer tools, AI workflows, and community sessions.',
     image: 'https://tilashmaneupane.com.np/images/album/google-io-recap-2026-1.jpg',
     path: '/album#google-io-recap-2026',
+    ogType: 'website',
   },
   'event:she-codes-2026': {
     title: 'SHE Codes 2026 | Tilashma Neupane',
@@ -26,14 +33,25 @@ const ITEMS: Record<string, ShareMetaItem> = {
       'Winning 1st place with Team Code Red at the SHE Codes logical problem-solving competition organized by CSITAN & PK IT Club.',
     image: 'https://tilashmaneupane.com.np/images/album/she-codes-2026-1.jpg',
     path: '/album#she-codes-2026',
+    ogType: 'website',
+  },
+  'blog:building-photo-studio-desktop-software': {
+    title: 'From Paper Ledgers to Desktop Software: How We Built Photo Studio | Tilashma Neupane',
+    description:
+      "How we replaced 32 years of paper notebooks across my father's photo studios with a real-time desktop app built with React, Supabase (PostgreSQL), and Tauri v2.",
+    image: 'https://tilashmaneupane.com.np/images/blog/photo-studio-cover.jpg',
+    fallbackImage: DEFAULT_FALLBACK_IMAGE,
+    path: '/blog?post=building-photo-studio-desktop-software',
+    ogType: 'article',
   },
 };
 
 const DEFAULT_ITEM: ShareMetaItem = {
   title: 'Tilashma Neupane — Portfolio',
   description: 'Developer & Cybersecurity Enthusiast | BSc. CSIT',
-  image: 'https://tilashmaneupane.com.np/images/achievements/she-codes.jpg',
+  image: DEFAULT_FALLBACK_IMAGE,
   path: '/',
+  ogType: 'website',
 };
 
 function escapeHtml(value: string): string {
@@ -45,7 +63,29 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-export function GET(request: Request) {
+async function resolveShareImage(item: ShareMetaItem): Promise<string> {
+  if (!item.fallbackImage) return item.image;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 1500);
+  try {
+    const res = await fetch(item.image, {
+      method: 'HEAD',
+      signal: controller.signal,
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.startsWith('image/')) {
+      return item.image;
+    }
+  } catch {
+    // Fall back when the optional cover image is not yet deployed
+  } finally {
+    clearTimeout(timeoutId);
+  }
+  return item.fallbackImage;
+}
+
+export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const rawType = (searchParams.get('type') || '').trim();
   const rawId = (searchParams.get('id') || '').trim();
@@ -63,6 +103,7 @@ export function GET(request: Request) {
     ITEMS[`blog:${cleanId}`] ||
     DEFAULT_ITEM;
 
+  const resolvedImage = await resolveShareImage(item);
   const targetUrl = `${origin}${item.path}`;
   const shareParams = new URLSearchParams();
   if (rawType) shareParams.set('type', rawType);
@@ -73,16 +114,17 @@ export function GET(request: Request) {
 
   const safeTitle = escapeHtml(item.title);
   const safeDescription = escapeHtml(item.description);
-  const safeImage = escapeHtml(item.image);
+  const safeImage = escapeHtml(resolvedImage);
   const safeShareUrl = escapeHtml(shareUrl);
   const safeTargetUrl = escapeHtml(targetUrl);
+  const ogType = item.ogType ?? 'website';
 
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>${safeTitle}</title>
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="${ogType}" />
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
   <meta property="og:image" content="${safeImage}" />

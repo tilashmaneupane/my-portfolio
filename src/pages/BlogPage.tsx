@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { CornerCrosshairs } from '../components/CornerCrosshairs';
+import { BlogCoverImage } from '../components/BlogCoverImage';
+import { renderBlogInlineText } from '../components/BlogInlineText';
 import { ShareButtons } from '../components/ShareButtons';
 import { BlogPost, BlogTopic, blogs, blogTopics } from '../data/blogs';
 import { useRouteSeo } from '../hooks/useRouteSeo';
@@ -11,6 +13,57 @@ const BLOG_BREADCRUMBS = [
   { name: 'Home', url: 'https://tilashmaneupane.com.np/' },
   { name: 'Blog', url: 'https://tilashmaneupane.com.np/blog' },
 ];
+
+const BLOG_POSTING_SCRIPT_ID = 'blog-posting-jsonld';
+
+function syncBlogPostingSchema(post: BlogPost | null) {
+  const existing = document.getElementById(BLOG_POSTING_SCRIPT_ID);
+  if (!post) {
+    existing?.remove();
+    return;
+  }
+
+  const slug = post.slug ?? post.id;
+  const articleUrl = `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(slug)}`;
+  const imageUrl = post.coverImage
+    ? `https://tilashmaneupane.com.np${post.coverImage}`
+    : 'https://tilashmaneupane.com.np/images/achievements/she-codes.jpg';
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.isoDate ?? post.date,
+    dateModified: post.isoDate ?? post.date,
+    articleSection: post.topic,
+    image: imageUrl,
+    url: articleUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: 'Tilashma Neupane',
+      url: 'https://tilashmaneupane.com.np/',
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Tilashma Neupane',
+      url: 'https://tilashmaneupane.com.np/',
+    },
+  };
+
+  let script = existing as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = BLOG_POSTING_SCRIPT_ID;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(schema);
+}
 
 function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }) {
   useEffect(() => {
@@ -39,7 +92,7 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
         </div>
 
         <header className="flex flex-col gap-gutter-md">
-          <span className="self-start font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">
+          <span className="self-start font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
             {post.topic.toUpperCase()}
           </span>
           <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
@@ -54,30 +107,67 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
           />
         </header>
 
-        <div className="flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-lg font-body text-body-md text-on-surface leading-relaxed">
+        <BlogCoverImage
+          src={post.coverImage}
+          alt={post.title}
+          topic={post.topic}
+          title={post.title}
+          variant="reader"
+        />
+
+        <div className="flex flex-col gap-gutter-lg border-t border-outline-variant pt-gutter-lg font-body text-body-md text-on-surface leading-relaxed">
           {post.sections.map((section, idx) => (
-            <div key={idx} className="flex flex-col gap-gutter-md">
+            <section key={idx} className="flex flex-col gap-gutter-md">
               {section.heading && (
                 <h2 className="font-headline text-headline-md text-on-surface pt-gutter-sm">
                   {section.heading}
                 </h2>
               )}
+
               {section.paragraph && (
-                <p className="font-body text-body-md text-on-surface-variant">{section.paragraph}</p>
+                <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+                  {renderBlogInlineText(section.paragraph)}
+                </p>
               )}
+
+              {section.paragraphs?.map((para, pIdx) => (
+                <p
+                  key={pIdx}
+                  className="font-body text-body-md text-on-surface-variant leading-relaxed"
+                >
+                  {renderBlogInlineText(para)}
+                </p>
+              ))}
+
+              {section.quote && (
+                <blockquote className="border-l-2 border-primary bg-surface-canvas px-gutter-lg py-gutter-md font-body text-body-lg italic text-on-surface">
+                  {renderBlogInlineText(section.quote)}
+                </blockquote>
+              )}
+
               {section.code && (
                 <pre className="bg-surface-canvas border border-outline-variant p-gutter-md font-label text-label-sm text-on-surface overflow-x-auto">
                   {section.code}
                 </pre>
               )}
+
               {section.bullets && (
-                <ul className="list-disc pl-gutter-lg flex flex-col gap-gutter-xs text-on-surface-variant">
+                <ul className="list-disc pl-gutter-lg flex flex-col gap-gutter-sm text-on-surface-variant leading-relaxed">
                   {section.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx}>{bullet}</li>
+                    <li key={bIdx}>{renderBlogInlineText(bullet)}</li>
                   ))}
                 </ul>
               )}
-            </div>
+
+              {section.afterParagraphs?.map((para, aIdx) => (
+                <p
+                  key={aIdx}
+                  className="font-body text-body-md text-on-surface-variant leading-relaxed"
+                >
+                  {renderBlogInlineText(para)}
+                </p>
+              ))}
+            </section>
           ))}
         </div>
 
@@ -115,19 +205,48 @@ export function BlogPage() {
     [selectedPostId]
   );
 
+  const activeBreadcrumbs = useMemo(() => {
+    if (!activePost) return BLOG_BREADCRUMBS;
+    const slug = activePost.slug ?? activePost.id;
+    return [
+      ...BLOG_BREADCRUMBS,
+      {
+        name: activePost.title,
+        url: `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(slug)}`,
+      },
+    ];
+  }, [activePost]);
+
   useRouteSeo({
     title: activePost
-      ? `${activePost.title} — Technical Blog — Tilashma Neupane`
+      ? `${activePost.title} — Tilashma Neupane`
       : 'Technical Blog — Tilashma Neupane',
-    canonicalUrl: 'https://tilashmaneupane.com.np/blog',
+    canonicalUrl: activePost
+      ? `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(activePost.slug ?? activePost.id)}`
+      : 'https://tilashmaneupane.com.np/blog',
     description: activePost
       ? activePost.excerpt
-      : 'Technical blog and write-ups by Tilashma Neupane covering cybersecurity, isolated Linux labs, AppSec hardening, and web development.',
-    breadcrumbs: BLOG_BREADCRUMBS,
+      : 'Technical blog and write-ups by Tilashma Neupane covering case studies, cybersecurity, isolated Linux labs, AppSec hardening, and web development.',
+    breadcrumbs: activeBreadcrumbs,
   });
 
+  useEffect(() => {
+    syncBlogPostingSchema(activePost);
+    return () => {
+      document.getElementById(BLOG_POSTING_SCRIPT_ID)?.remove();
+    };
+  }, [activePost]);
+
+  const availableTopics = useMemo(
+    () =>
+      blogTopics.filter(
+        (topic) => topic === 'all' || blogs.some((post) => post.topic === topic)
+      ),
+    []
+  );
+
   const featuredPost = useMemo(
-    () => blogs.find((p) => p.featured) ?? blogs[0] ?? null,
+    () => (blogs.length > 1 ? blogs.find((p) => p.featured) ?? null : null),
     []
   );
 
@@ -142,7 +261,7 @@ export function BlogPage() {
     });
   }, [activeTopic, searchQuery]);
 
-  const countLabel = `${String(filteredPosts.length).padStart(2, '0')} ARTICLES INDEXED`;
+  const countLabel = `${String(filteredPosts.length).padStart(2, '0')} ARTICLE${filteredPosts.length === 1 ? '' : 'S'} INDEXED`;
 
   const openPost = (post: BlogPost) => {
     setSearchParams({ post: post.slug ?? post.id });
@@ -187,8 +306,8 @@ export function BlogPage() {
                     Technical Blog &amp; Write-ups
                   </h1>
                   <p className="font-body text-body-lg text-on-surface-variant max-w-prose">
-                    Field notes on security auditing, isolated Linux lab topologies, AppSec hardening
-                    patterns, and full-stack engineering.
+                    Case studies, engineering logs, and field notes on building desktop software,
+                    isolated Linux labs, and full-stack systems.
                   </p>
                 </div>
 
@@ -206,7 +325,7 @@ export function BlogPage() {
                       aria-label="Search articles"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search write-ups, topics, or lab notes..."
+                      placeholder="Search write-ups, topics, or case studies..."
                       className="w-full pl-10 pr-gutter-md py-gutter-sm bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md rounded-none focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change"
                     />
                   </div>
@@ -216,7 +335,7 @@ export function BlogPage() {
                     aria-label="Blog topic tags"
                     className="inline-flex flex-wrap border border-outline-variant bg-surface p-gutter-xs gap-gutter-xs"
                   >
-                    {blogTopics.map((topic) => {
+                    {availableTopics.map((topic) => {
                       const active = activeTopic === topic;
                       return (
                         <button
@@ -242,7 +361,7 @@ export function BlogPage() {
               </div>
             </section>
 
-            {/* Featured Post Banner (only when a featured post exists) */}
+            {/* Featured Post Banner (only when a featured post exists among multiple posts) */}
             {featuredPost && (
               <section className="py-12 border-b border-outline-variant bg-surface">
                 <div className="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl">
@@ -317,7 +436,7 @@ export function BlogPage() {
                     </Link>
                   </article>
                 ) : filteredPosts.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
                     {filteredPosts.map((post) => (
                       <article
                         key={post.id}
@@ -326,34 +445,52 @@ export function BlogPage() {
                         role="button"
                         onClick={() => openPost(post)}
                         onKeyDown={(e) => {
+                          if ((e.target as HTMLElement).closest('button, a')) return;
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
                             openPost(post);
                           }
                         }}
-                        className="group h-full bg-surface border border-outline-variant p-gutter-lg rounded-none flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change cursor-pointer"
+                        className="group relative h-full bg-surface border border-outline-variant rounded-none flex flex-col justify-between hover:border-primary transition-colors duration-state-change cursor-pointer"
                       >
-                        <div className="flex flex-col gap-gutter-md">
-                          <header className="flex flex-col gap-gutter-sm">
-                            <div className="flex items-center justify-between gap-gutter-sm">
-                              <span className="font-label text-label-sm text-on-primary-container bg-primary-container px-gutter-sm py-gutter-xs">
-                                {post.topic.toUpperCase()}
-                              </span>
+                        <CornerCrosshairs variant="secondary" size="sm" allCorners={false} zIndex />
+
+                        <div className="flex flex-col flex-1">
+                          <BlogCoverImage
+                            src={post.coverImage}
+                            alt={post.title}
+                            topic={post.topic}
+                            title={post.title}
+                            variant="card"
+                          />
+
+                          <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+                            <header className="flex flex-col gap-gutter-sm">
+                              <div className="flex items-center justify-between gap-gutter-sm">
+                                <span className="font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
+                                  {post.topic.toUpperCase()}
+                                </span>
+                                <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+                                  {post.readTime}
+                                </span>
+                              </div>
                               <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                                {post.readTime}
+                                {post.date}
                               </span>
-                            </div>
-                            <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                              {post.date}
+                              <h2 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                                {post.title}
+                              </h2>
+                            </header>
+                            <p className="font-body text-body-md text-on-surface-variant">
+                              {post.excerpt}
+                            </p>
+                            <span className="font-label text-label-md text-primary mt-auto pt-gutter-xs">
+                              Read Article -&gt;
                             </span>
-                            <h3 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
-                              {post.title}
-                            </h3>
-                          </header>
-                          <p className="font-body text-body-md text-on-surface-variant">{post.excerpt}</p>
+                          </div>
                         </div>
-                        <div className="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
-                          <span className="font-label text-label-md text-primary">Read Article -&gt;</span>
+
+                        <div className="px-gutter-lg py-gutter-md border-t border-outline-variant">
                           <ShareButtons
                             type="blog"
                             id={post.slug ?? post.id}
