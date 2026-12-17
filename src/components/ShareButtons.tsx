@@ -22,7 +22,7 @@ export function buildShareUrl(type: ShareContentType, id: string): string {
       ? window.location.origin
       : DEFAULT_ORIGIN;
   const cleanId = normalizeShareId(id);
-  const cacheVersion = type === 'blog' ? '1' : '3';
+  const cacheVersion = type === 'blog' ? '2' : '3';
   return `${origin}/api/share?type=${encodeURIComponent(type)}&id=${encodeURIComponent(cleanId)}&v=${cacheVersion}`;
 }
 
