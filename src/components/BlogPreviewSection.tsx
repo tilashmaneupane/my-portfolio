@@ -61,7 +61,7 @@ export function BlogPreviewSection() {
                   key={post.id}
                   className="group relative h-full bg-surface-canvas border border-outline-variant rounded-none flex flex-col justify-between hover:border-primary transition-colors duration-state-change ease-state-change"
                 >
-                  <Link to={`/blog?post=${slug}`} className="flex flex-col flex-1">
+                  <Link to={`/blog/${slug}`} className="flex flex-col flex-1">
                     <BlogCoverImage
                       src={post.coverImage}
                       alt={post.title}

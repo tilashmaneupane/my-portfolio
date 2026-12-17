@@ -12,6 +12,7 @@ export function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/album" element={<AlbumPage />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

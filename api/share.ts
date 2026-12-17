@@ -41,7 +41,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
       "How we replaced 32 years of paper notebooks across my father's photo studios with a real-time desktop app built with React, Supabase (PostgreSQL), and Tauri v2.",
     image: 'https://tilashmaneupane.com.np/images/blog/photo-studio-cover.jpg',
     fallbackImage: DEFAULT_FALLBACK_IMAGE,
-    path: '/blog?post=building-photo-studio-desktop-software',
+    path: '/blog/building-photo-studio-desktop-software',
     ogType: 'article',
   },
   'blog:understanding-the-how-backend-and-auto-updates': {
@@ -51,7 +51,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
       'Moving past AI-generated code to actually understand PostgreSQL, Supabase RLS, SECURITY DEFINER functions, and Tauri v2 auto-updates via GitHub Releases.',
     image: 'https://tilashmaneupane.com.np/images/blog/backend-auto-updates-cover.jpg',
     fallbackImage: DEFAULT_FALLBACK_IMAGE,
-    path: '/blog?post=understanding-the-how-backend-and-auto-updates',
+    path: '/blog/understanding-the-how-backend-and-auto-updates',
     ogType: 'article',
   },
 };

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { CornerCrosshairs } from '../components/CornerCrosshairs';
@@ -9,9 +9,11 @@ import { ShareButtons } from '../components/ShareButtons';
 import { BlogPost, BlogTopic, blogs, blogTopics } from '../data/blogs';
 import { useRouteSeo } from '../hooks/useRouteSeo';
 
+const SITE_ORIGIN = 'https://tilashmaneupane.com.np';
+
 const BLOG_BREADCRUMBS = [
-  { name: 'Home', url: 'https://tilashmaneupane.com.np/' },
-  { name: 'Blog', url: 'https://tilashmaneupane.com.np/blog' },
+  { name: 'Home', url: `${SITE_ORIGIN}/` },
+  { name: 'Blog', url: `${SITE_ORIGIN}/blog` },
 ];
 
 const BLOG_POSTING_SCRIPT_ID = 'blog-posting-jsonld';
@@ -24,10 +26,10 @@ function syncBlogPostingSchema(post: BlogPost | null) {
   }
 
   const slug = post.slug ?? post.id;
-  const articleUrl = `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(slug)}`;
+  const articleUrl = `${SITE_ORIGIN}/blog/${encodeURIComponent(slug)}`;
   const imageUrl = post.coverImage
-    ? `https://tilashmaneupane.com.np${post.coverImage}`
-    : 'https://tilashmaneupane.com.np/images/achievements/she-codes.jpg';
+    ? `${SITE_ORIGIN}${post.coverImage}`
+    : `${SITE_ORIGIN}/images/achievements/she-codes.jpg`;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -46,12 +48,12 @@ function syncBlogPostingSchema(post: BlogPost | null) {
     author: {
       '@type': 'Person',
       name: 'Tilashma Neupane',
-      url: 'https://tilashmaneupane.com.np/',
+      url: `${SITE_ORIGIN}/`,
     },
     publisher: {
       '@type': 'Person',
       name: 'Tilashma Neupane',
-      url: 'https://tilashmaneupane.com.np/',
+      url: `${SITE_ORIGIN}/`,
     },
   };
 
@@ -65,7 +67,7 @@ function syncBlogPostingSchema(post: BlogPost | null) {
   script.textContent = JSON.stringify(schema);
 }
 
-function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }) {
+function BlogReaderView({ post }: { post: BlogPost }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [post.id]);
@@ -76,16 +78,15 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
     <article id={post.id} className="py-12 md:py-16 bg-surface">
       <div className="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change cursor-pointer"
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_back
             </span>
             <span>Back to All Articles</span>
-          </button>
+          </Link>
           <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
             {post.date} // {post.readTime}
           </span>
@@ -186,13 +187,12 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
             title={post.title}
             description={post.excerpt}
           />
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change cursor-pointer"
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change"
           >
             &lt;- All Articles
-          </button>
+          </Link>
         </footer>
       </div>
     </article>
@@ -200,38 +200,51 @@ function BlogReaderView({ post, onBack }: { post: BlogPost; onBack: () => void }
 }
 
 export function BlogPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const { slug } = useParams<{ slug?: string }>();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTopic, setActiveTopic] = useState<'all' | BlogTopic>('all');
 
-  const selectedPostId = searchParams.get('post');
-  const activePost = useMemo(
-    () =>
-      selectedPostId
-        ? blogs.find((p) => p.slug === selectedPostId || p.id === selectedPostId) ?? null
-        : null,
-    [selectedPostId]
-  );
+  const legacySlug = searchParams.get('post');
+
+  useEffect(() => {
+    if (legacySlug) {
+      navigate(`/blog/${encodeURIComponent(legacySlug)}`, { replace: true });
+    }
+  }, [legacySlug, navigate]);
+
+  const activePost = useMemo(() => {
+    const targetSlug = slug ?? legacySlug;
+    if (!targetSlug) return null;
+    return blogs.find((p) => (p.slug ?? p.id) === targetSlug || p.id === targetSlug) ?? null;
+  }, [slug, legacySlug]);
+
+  useEffect(() => {
+    if (slug && !activePost) {
+      navigate('/blog', { replace: true });
+    }
+  }, [slug, activePost, navigate]);
 
   const activeBreadcrumbs = useMemo(() => {
     if (!activePost) return BLOG_BREADCRUMBS;
-    const slug = activePost.slug ?? activePost.id;
+    const postSlug = activePost.slug ?? activePost.id;
     return [
       ...BLOG_BREADCRUMBS,
       {
         name: activePost.title,
-        url: `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(slug)}`,
+        url: `${SITE_ORIGIN}/blog/${encodeURIComponent(postSlug)}`,
       },
     ];
   }, [activePost]);
 
   useRouteSeo({
     title: activePost
-      ? `${activePost.title} — Tilashma Neupane`
+      ? `${activePost.title} | Tilashma Neupane`
       : 'Technical Blog — Tilashma Neupane',
     canonicalUrl: activePost
-      ? `https://tilashmaneupane.com.np/blog?post=${encodeURIComponent(activePost.slug ?? activePost.id)}`
-      : 'https://tilashmaneupane.com.np/blog',
+      ? `${SITE_ORIGIN}/blog/${encodeURIComponent(activePost.slug ?? activePost.id)}`
+      : `${SITE_ORIGIN}/blog`,
     description: activePost
       ? activePost.excerpt
       : 'Technical blog and write-ups by Tilashma Neupane covering case studies, cybersecurity, isolated Linux labs, AppSec hardening, and web development.',
@@ -271,21 +284,13 @@ export function BlogPage() {
 
   const countLabel = `${String(filteredPosts.length).padStart(2, '0')} ARTICLE${filteredPosts.length === 1 ? '' : 'S'} INDEXED`;
 
-  const openPost = (post: BlogPost) => {
-    setSearchParams({ post: post.slug ?? post.id });
-  };
-
-  const closePost = () => {
-    setSearchParams({});
-  };
-
   return (
     <div className="min-h-screen flex flex-col justify-between">
       <Navbar />
 
       <main id="top" className="flex-1">
         {activePost ? (
-          <BlogReaderView post={activePost} onBack={closePost} />
+          <BlogReaderView post={activePost} />
         ) : (
           <div>
             {/* Page Header + Search & Topic Tags */}
@@ -397,13 +402,12 @@ export function BlogPage() {
                     </p>
 
                     <div className="pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
-                      <button
-                        type="button"
-                        onClick={() => openPost(featuredPost)}
-                        className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover rounded-sm transition-colors duration-state-change cursor-pointer"
+                      <Link
+                        to={`/blog/${featuredPost.slug ?? featuredPost.id}`}
+                        className="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 bg-primary text-on-primary hover:bg-primary-hover rounded-sm transition-colors duration-state-change"
                       >
                         <span className="font-label text-label-lg">Read Article -&gt;</span>
-                      </button>
+                      </Link>
                       <ShareButtons
                         type="blog"
                         id={featuredPost.slug ?? featuredPost.id}
@@ -445,69 +449,63 @@ export function BlogPage() {
                   </article>
                 ) : filteredPosts.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                    {filteredPosts.map((post) => (
-                      <article
-                        key={post.id}
-                        id={post.id}
-                        tabIndex={0}
-                        role="button"
-                        onClick={() => openPost(post)}
-                        onKeyDown={(e) => {
-                          if ((e.target as HTMLElement).closest('button, a')) return;
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            openPost(post);
-                          }
-                        }}
-                        className="group relative h-full bg-surface border border-outline-variant rounded-none flex flex-col justify-between hover:border-primary transition-colors duration-state-change cursor-pointer"
-                      >
-                        <CornerCrosshairs variant="secondary" size="sm" allCorners={false} zIndex />
+                    {filteredPosts.map((post) => {
+                      const postSlug = post.slug ?? post.id;
 
-                        <div className="flex flex-col flex-1">
-                          <BlogCoverImage
-                            src={post.coverImage}
-                            alt={post.title}
-                            topic={post.topic}
-                            title={post.title}
-                            variant="card"
-                          />
+                      return (
+                        <article
+                          key={post.id}
+                          id={post.id}
+                          className="group relative h-full bg-surface border border-outline-variant rounded-none flex flex-col justify-between hover:border-primary transition-colors duration-state-change"
+                        >
+                          <CornerCrosshairs variant="secondary" size="sm" allCorners={false} zIndex />
 
-                          <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
-                            <header className="flex flex-col gap-gutter-sm">
-                              <div className="flex items-center justify-between gap-gutter-sm">
-                                <span className="font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
-                                  {post.topic.toUpperCase()}
-                                </span>
+                          <Link to={`/blog/${postSlug}`} className="flex flex-col flex-1">
+                            <BlogCoverImage
+                              src={post.coverImage}
+                              alt={post.title}
+                              topic={post.topic}
+                              title={post.title}
+                              variant="card"
+                            />
+
+                            <div className="p-gutter-lg flex flex-col gap-gutter-md flex-1">
+                              <header className="flex flex-col gap-gutter-sm">
+                                <div className="flex items-center justify-between gap-gutter-sm">
+                                  <span className="font-label text-label-sm text-on-primary-container bg-primary-container border border-primary px-gutter-sm py-gutter-xs">
+                                    {post.topic.toUpperCase()}
+                                  </span>
+                                  <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
+                                    {post.readTime}
+                                  </span>
+                                </div>
                                 <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                                  {post.readTime}
+                                  {post.date}
                                 </span>
-                              </div>
-                              <span className="font-label text-label-sm text-on-surface-variant tabular-nums">
-                                {post.date}
+                                <h2 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                                  {post.title}
+                                </h2>
+                              </header>
+                              <p className="font-body text-body-md text-on-surface-variant">
+                                {post.excerpt}
+                              </p>
+                              <span className="font-label text-label-md text-primary mt-auto pt-gutter-xs">
+                                Read Article -&gt;
                               </span>
-                              <h2 className="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state-change">
-                                {post.title}
-                              </h2>
-                            </header>
-                            <p className="font-body text-body-md text-on-surface-variant">
-                              {post.excerpt}
-                            </p>
-                            <span className="font-label text-label-md text-primary mt-auto pt-gutter-xs">
-                              Read Article -&gt;
-                            </span>
-                          </div>
-                        </div>
+                            </div>
+                          </Link>
 
-                        <div className="px-gutter-lg py-gutter-md border-t border-outline-variant">
-                          <ShareButtons
-                            type="blog"
-                            id={post.slug ?? post.id}
-                            title={post.title}
-                            description={post.excerpt}
-                          />
-                        </div>
-                      </article>
-                    ))}
+                          <div className="px-gutter-lg py-gutter-md border-t border-outline-variant">
+                            <ShareButtons
+                              type="blog"
+                              id={postSlug}
+                              title={post.title}
+                              description={post.excerpt}
+                            />
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 ) : (
                   <p className="font-label text-label-md text-on-surface-variant border border-outline-variant bg-surface p-gutter-lg text-center">
