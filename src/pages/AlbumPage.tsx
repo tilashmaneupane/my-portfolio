@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { CornerCrosshairs } from '../components/CornerCrosshairs';
@@ -9,37 +9,60 @@ import { AlbumLightbox } from '../components/AlbumLightbox';
 import { AlbumCategory, albumCategories, albumEvents } from '../data/album';
 import { useRouteSeo } from '../hooks/useRouteSeo';
 
+const SITE_ORIGIN = 'https://tilashmaneupane.com.np';
+
 const ALBUM_BREADCRUMBS = [
-  { name: 'Home', url: 'https://tilashmaneupane.com.np/' },
-  { name: 'Event Album', url: 'https://tilashmaneupane.com.np/album' },
+  { name: 'Home', url: `${SITE_ORIGIN}/` },
+  { name: 'Event Album', url: `${SITE_ORIGIN}/album` },
 ];
 
 export function AlbumPage() {
+  const { eventId } = useParams<{ eventId?: string }>();
   const { hash } = useLocation();
   const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState<'all' | AlbumCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const selectedEventId = useMemo(() => {
-    if (!hash) return null;
-    const normalized = hash.replace(/^#/, '').replace(/^event-/, '');
+    const rawId = eventId ?? (hash ? hash.replace(/^#/, '') : '');
+    if (!rawId) return null;
+    const normalized = rawId.replace(/^event-/, '');
     return albumEvents.some((event) => event.id === normalized) ? normalized : null;
-  }, [hash]);
+  }, [eventId, hash]);
+
+  useEffect(() => {
+    if (eventId && !selectedEventId) {
+      navigate('/album', { replace: true });
+    }
+  }, [eventId, selectedEventId, navigate]);
 
   const selectedEvent = useMemo(
     () => (selectedEventId ? albumEvents.find((event) => event.id === selectedEventId) ?? null : null),
     [selectedEventId]
   );
 
+  const activeBreadcrumbs = useMemo(() => {
+    if (!selectedEvent) return ALBUM_BREADCRUMBS;
+    return [
+      ...ALBUM_BREADCRUMBS,
+      {
+        name: selectedEvent.title,
+        url: `${SITE_ORIGIN}/album/${encodeURIComponent(selectedEvent.id)}`,
+      },
+    ];
+  }, [selectedEvent]);
+
   useRouteSeo({
     title: selectedEvent
       ? `${selectedEvent.title} — Event Album — Tilashma Neupane`
       : 'Event Album — Tilashma Neupane',
-    canonicalUrl: 'https://tilashmaneupane.com.np/album',
+    canonicalUrl: selectedEvent
+      ? `${SITE_ORIGIN}/album/${encodeURIComponent(selectedEvent.id)}`
+      : `${SITE_ORIGIN}/album`,
     description: selectedEvent
       ? selectedEvent.caption
       : 'Event album by Tilashma Neupane featuring photos from tech events, hackathons, competitions, and community sessions in Nepal.',
-    breadcrumbs: ALBUM_BREADCRUMBS,
+    breadcrumbs: activeBreadcrumbs,
   });
 
   useEffect(() => {
@@ -58,8 +81,8 @@ export function AlbumPage() {
   const totalVisiblePhotos = visibleEvents.reduce((sum, event) => sum + event.photos.length, 0);
   const countLabel = `${String(visibleEvents.length).padStart(2, '0')} EVENT${visibleEvents.length === 1 ? '' : 'S'} // ${String(totalVisiblePhotos).padStart(2, '0')} PHOTOS`;
 
-  const handleOpenEvent = (eventId: string) => {
-    navigate(`/album#${eventId}`);
+  const handleOpenEvent = (targetEventId: string) => {
+    navigate(`/album/${encodeURIComponent(targetEventId)}`);
   };
 
   const handleCloseEvent = () => {

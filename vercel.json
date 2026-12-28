@@ -1,8 +1,35 @@
-     {
-       "rewrites": [
-         {
-           "source": "/((?!api/).*)",
-           "destination": "/index.html"
-         }
-       ]
-     }
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/blog/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot).*"
+        }
+      ],
+      "destination": "/api/share?type=blog&id=:slug"
+    },
+    {
+      "source": "/album/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot).*"
+        }
+      ],
+      "destination": "/api/share?type=event&id=:id"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -56,7 +56,7 @@ export function AlbumPreviewSection() {
             {albumEvents.map((event) => (
               <Link
                 key={event.id}
-                to={`/album#${event.id}`}
+                to={`/album/${event.id}`}
                 aria-label={`Open ${event.title} (${event.photos.length} photos)`}
                 className="group relative w-full max-w-sm bg-surface border border-outline-variant hover:border-primary rounded-none flex flex-col text-left transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >

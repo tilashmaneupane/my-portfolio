@@ -27,8 +27,16 @@ export function buildShareUrl(type: ShareContentType, id: string): string {
       ? window.location.origin
       : DEFAULT_ORIGIN;
   const cleanId = normalizeShareId(id);
-  const cacheVersion = type === 'blog' ? '2' : '3';
-  return `${origin}/api/share?type=${encodeURIComponent(type)}&id=${encodeURIComponent(cleanId)}&v=${cacheVersion}`;
+
+  if (type === 'blog') {
+    return `${origin}/blog/${encodeURIComponent(cleanId)}`;
+  }
+
+  if (type === 'event') {
+    return `${origin}/album/${encodeURIComponent(cleanId)}`;
+  }
+
+  return `${origin}/#achievement-${encodeURIComponent(cleanId)}`;
 }
 
 async function copyText(text: string): Promise<boolean> {

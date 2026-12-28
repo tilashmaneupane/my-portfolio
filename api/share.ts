@@ -24,7 +24,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
     description:
       'Attending Google I/O Recap 2026 — exploring new developer tools, AI workflows, and community sessions.',
     image: 'https://tilashmaneupane.com.np/images/album/google-io-recap-2026-1.jpg',
-    path: '/album#google-io-recap-2026',
+    path: '/album/google-io-recap-2026',
     ogType: 'website',
   },
   'event:she-codes-2026': {
@@ -32,7 +32,7 @@ const ITEMS: Record<string, ShareMetaItem> = {
     description:
       'Winning 1st place with Team Code Red at the SHE Codes logical problem-solving competition organized by CSITAN & PK IT Club.',
     image: 'https://tilashmaneupane.com.np/images/album/she-codes-2026-1.jpg',
-    path: '/album#she-codes-2026',
+    path: '/album/she-codes-2026',
     ogType: 'website',
   },
   'blog:before-i-learned-to-code-i-learned-to-think-she-codes': {
@@ -103,11 +103,15 @@ async function resolveShareImage(item: ShareMetaItem): Promise<string> {
   return item.fallbackImage;
 }
 
+const CRAWLER_UA_REGEX =
+  /(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot)/;
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const rawType = (searchParams.get('type') || '').trim().toLowerCase();
   const rawId = (searchParams.get('id') || '').trim().toLowerCase();
-  const version = (searchParams.get('v') || '').trim();
+  const userAgent = request.headers.get('user-agent') || '';
+  const isCrawler = CRAWLER_UA_REGEX.test(userAgent);
 
   const cleanId = rawId
     .replace(/^event-/, '')
@@ -122,26 +126,27 @@ export async function GET(request: Request) {
     DEFAULT_ITEM;
 
   const resolvedImage = await resolveShareImage(item);
-  const targetUrl = `${origin}${item.path}`;
-  const shareParams = new URLSearchParams();
-  if (rawType) shareParams.set('type', rawType);
-  if (cleanId) shareParams.set('id', cleanId);
-  if (version) shareParams.set('v', version);
-  const query = shareParams.toString();
-  const shareUrl = query ? `${origin}/api/share?${query}` : `${origin}/api/share`;
+  const siteOrigin = origin && origin !== 'null' ? origin : 'https://tilashmaneupane.com.np';
+  const targetUrl = `${siteOrigin}${item.path}`;
 
   const safeTitle = escapeHtml(item.title);
   const safeDescription = escapeHtml(item.description);
   const safeImage = escapeHtml(resolvedImage);
-  const safeShareUrl = escapeHtml(shareUrl);
   const safeTargetUrl = escapeHtml(targetUrl);
   const ogType = item.ogType ?? 'website';
+  const humanRedirectTags = isCrawler
+    ? ''
+    : `
+  <meta http-equiv="refresh" content="0;url=${safeTargetUrl}" />
+  <script>window.location.replace(${JSON.stringify(targetUrl)});</script>`;
 
   const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>${safeTitle}</title>
+  <meta name="description" content="${safeDescription}" />
+  <link rel="canonical" href="${safeTargetUrl}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
@@ -149,19 +154,21 @@ export async function GET(request: Request) {
   <meta property="og:image:secure_url" content="${safeImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="${safeShareUrl}" />
+  <meta property="og:url" content="${safeTargetUrl}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDescription}" />
-  <meta name="twitter:image" content="${safeImage}" />
-  <meta http-equiv="refresh" content="0;url=${safeTargetUrl}" />
-  <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
+  <meta name="twitter:image" content="${safeImage}" />${humanRedirectTags}
 </head>
 <body>Redirecting to <a href="${safeTargetUrl}">${safeTitle}</a>...</body>
 </html>`;
 
   return new Response(html, {
     status: 200,
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      Vary: 'User-Agent',
+    },
   });
 }
