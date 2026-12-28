@@ -10,7 +10,7 @@ export interface ShareButtonsProps {
   url?: string;
 }
 
-const DEFAULT_ORIGIN = 'https://tilashmaneupane.com.np';
+const CANONICAL_ORIGIN = 'https://tilashmaneupane.com.np';
 
 export function normalizeShareId(id: string): string {
   return id
@@ -22,21 +22,17 @@ export function normalizeShareId(id: string): string {
 }
 
 export function buildShareUrl(type: ShareContentType, id: string): string {
-  const origin =
-    typeof window !== 'undefined' && window.location?.origin
-      ? window.location.origin
-      : DEFAULT_ORIGIN;
   const cleanId = normalizeShareId(id);
 
   if (type === 'blog') {
-    return `${origin}/blog/${encodeURIComponent(cleanId)}`;
+    return `${CANONICAL_ORIGIN}/blog/${encodeURIComponent(cleanId)}`;
   }
 
   if (type === 'event') {
-    return `${origin}/album/${encodeURIComponent(cleanId)}`;
+    return `${CANONICAL_ORIGIN}/album/${encodeURIComponent(cleanId)}`;
   }
 
-  return `${origin}/#achievement-${encodeURIComponent(cleanId)}`;
+  return `${CANONICAL_ORIGIN}/#achievement-${encodeURIComponent(cleanId)}`;
 }
 
 async function copyText(text: string): Promise<boolean> {
@@ -117,7 +113,7 @@ export function ShareButtons({ type, id, title, description, url }: ShareButtons
       }
     }
 
-    await copyText(`${title} — ${resolvedUrl}`);
+    await copyText(resolvedUrl);
     setIgNotice(true);
     if (igTimerRef.current !== null) window.clearTimeout(igTimerRef.current);
     igTimerRef.current = window.setTimeout(() => setIgNotice(false), 2600);
