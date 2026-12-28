@@ -35,6 +35,16 @@ const ITEMS: Record<string, ShareMetaItem> = {
     path: '/album#she-codes-2026',
     ogType: 'website',
   },
+  'blog:before-i-learned-to-code-i-learned-to-think-she-codes': {
+    title:
+      'Before I Learned to Code, I Learned to Think: My Journey to First Place at She Codes | Tilashma Neupane',
+    description:
+      'A personal reflection on logical thinking, childhood puzzles, Think Like a Programmer, and how Team Code Red won first place at She Codes using C++.',
+    image: 'https://tilashmaneupane.com.np/images/blog/she-codes-cover.jpg',
+    fallbackImage: DEFAULT_FALLBACK_IMAGE,
+    path: '/blog/before-i-learned-to-code-i-learned-to-think-she-codes',
+    ogType: 'article',
+  },
   'blog:building-photo-studio-desktop-software': {
     title: 'From Paper Ledgers to Desktop Software: How We Built Photo Studio | Tilashma Neupane',
     description:

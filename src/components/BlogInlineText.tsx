@@ -1,9 +1,9 @@
 import { Fragment, ReactNode } from 'react';
 
-const TOKEN_REGEX = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+const TOKEN_REGEX = /(\*\*.+?\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|`[^`]+`)/g;
 
 /**
- * Renders lightweight markdown inline spans (**bold** and `code`) safely as React nodes.
+ * Renders lightweight markdown inline spans (**bold**, *italic*, and `code`) safely as React nodes.
  */
 export function renderBlogInlineText(text: string): ReactNode[] {
   const parts = text.split(TOKEN_REGEX);
@@ -14,6 +14,14 @@ export function renderBlogInlineText(text: string): ReactNode[] {
         <strong key={idx} className="font-semibold text-on-surface">
           {renderBlogInlineText(part.slice(2, -2))}
         </strong>
+      );
+    }
+
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic">
+          {renderBlogInlineText(part.slice(1, -1))}
+        </em>
       );
     }
 

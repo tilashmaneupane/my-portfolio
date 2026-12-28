@@ -99,7 +99,9 @@ function BlogReaderView({ post }: { post: BlogPost }) {
           <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
             {post.title}
           </h1>
-          <p className="font-body text-body-lg text-on-surface-variant">{post.lead}</p>
+          <p className="font-body text-body-lg text-on-surface-variant">
+            {renderBlogInlineText(post.lead)}
+          </p>
           <ShareButtons
             type="blog"
             id={shareId}

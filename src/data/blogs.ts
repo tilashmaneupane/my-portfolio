@@ -1,6 +1,7 @@
 export type BlogTopic =
   | 'Case Study'
   | 'Engineering Notes'
+  | 'Competition & Mindset'
   | 'Offensive Security'
   | 'Linux'
   | 'Web Dev'
@@ -37,6 +38,7 @@ export const blogTopics: ('all' | BlogTopic)[] = [
   'all',
   'Case Study',
   'Engineering Notes',
+  'Competition & Mindset',
   'Offensive Security',
   'Linux',
   'Web Dev',
@@ -44,6 +46,91 @@ export const blogTopics: ('all' | BlogTopic)[] = [
 ];
 
 export const blogs: BlogPost[] = [
+  {
+    id: 'before-i-learned-to-code-i-learned-to-think-she-codes',
+    slug: 'before-i-learned-to-code-i-learned-to-think-she-codes',
+    topic: 'Competition & Mindset',
+    date: 'December 28, 2026',
+    isoDate: '2026-12-28',
+    readTime: '4 min read',
+    title: 'Before I Learned to Code, I Learned to Think: My Journey to First Place at She Codes',
+    excerpt:
+      'A personal reflection on logical thinking, childhood puzzles, Think Like a Programmer, and how Team Code Red won first place at She Codes using C++.',
+    lead: 'A personal reflection on logical thinking, childhood puzzles, Think Like a Programmer, and how Team Code Red won first place at She Codes using C++.',
+    coverImage: '/images/blog/she-codes-cover.jpg',
+    searchKeywords:
+      'she codes team code red c++ hackerrank think like a programmer logical thinking problem solving competition mindset sudoku river-crossing puzzle number tile game first place',
+    featured: false,
+    sections: [
+      {
+        paragraphs: [
+          '*A personal reflection on logical thinking, childhood games, and the power of problem-solving.*',
+          'Sometimes, the things that prepare us for our biggest achievements are the things we least expect.',
+          'Recently, I had the opportunity to participate in She Codes, a coding competition where teams competed by solving different programming problems using the languages they were familiar with. My team, Team Code Red, chose C++ as our programming language, and to our excitement, we secured first place.',
+          "But when I look back at the experience, I realise that what helped me the most wasn't just knowing how to write code. It was something I had started developing long before I even understood what programming really meant: logical thinking.",
+          'And surprisingly, a book I had read before the competition played a significant role in that.',
+        ],
+      },
+      {
+        heading: 'It started with a book',
+        paragraphs: [
+          "Before participating in the competition, I had studied the first chapter of *Think Like a Programmer*. At the time, I didn't know just how useful that chapter would turn out to be.",
+          'The chapter introduced different ways of approaching problems through logic and structured thinking. Instead of immediately looking for an answer, it encouraged me to understand the problem, recognise patterns, break things down, and think through possible solutions.',
+          'Some of the examples were surprisingly familiar.',
+          'There was the classic river-crossing puzzle, where you have to figure out how to transport different things across a river while following certain restrictions. There was Sudoku, a puzzle I remembered playing quite often during my 12th-grade days. And then there was the number tile game, something that probably brings back memories for many of us who grew up using computers in school laboratories.',
+        ],
+      },
+      {
+        heading: 'From school computer labs to problem-solving',
+        paragraphs: [
+          'Remember those computer lab days?',
+          "We would sometimes find ourselves playing games on the computers when we were supposed to be doing something else, occasionally trying to hide it from the teacher so we wouldn't get caught.",
+          'The number tile game was one of those familiar games. At the time, it was simply entertainment. We wanted to arrange the numbers, make the right moves, and reach the desired outcome.',
+          'Sudoku was another game I enjoyed. What seemed like a simple puzzle was actually teaching me to observe patterns, eliminate possibilities, and make decisions based on the information available.',
+          'And the river-crossing puzzle? It taught me something different: sometimes, solving a problem requires thinking several steps ahead rather than focusing only on the immediate move.',
+          'Looking back, I find it fascinating that these seemingly ordinary activities were quietly helping me develop the kind of thinking that programming would eventually demand.',
+          "I wasn't consciously learning algorithms or studying computational thinking. I was simply playing games, solving puzzles, making mistakes, and trying again.",
+        ],
+      },
+      {
+        heading: 'When the competition put that thinking to the test',
+        paragraphs: [
+          'During She Codes, we were given programming problems on HackerRank, along with certain constraints that our solutions had to satisfy.',
+          'And this is where I started noticing the connection.',
+          "It wasn't simply about knowing C++ syntax or remembering how to write a particular piece of code. We had to understand what the problem was asking, identify the restrictions, think about possible approaches, and come up with a logical solution.",
+          "There were moments when jumping straight into writing code wasn't the best approach.",
+          'Instead, we needed to pause and think.',
+          'What exactly is the problem? What are the possible cases? Are there any restrictions? Will this approach work for every situation?',
+          'These questions reminded me of the problem-solving approaches I had encountered in the first chapter of *Think Like a Programmer*.',
+          'The river-crossing puzzle, Sudoku, and the number tile game suddenly felt like more than just games or textbook examples. They represented different ways of approaching problems, recognising patterns, making decisions, and thinking ahead.',
+          "I realised that programming wasn't just about instructing a computer to do something. It was about developing a way of thinking that allowed me to figure out what needed to be done in the first place.",
+          'And that understanding made a difference.',
+        ],
+      },
+      {
+        heading: 'The lesson I took away',
+        paragraphs: [
+          'Winning first place at She Codes was definitely exciting, but the experience gave me something more valuable than a position or a certificate.',
+          'It made me realise that being a good programmer is not just about how well you know a programming language; it is also about how well you can think through a problem.',
+          'You can learn the syntax of C++, Python, Java, or any other language. You can memorise functions, practise coding questions, and become familiar with different programming concepts.',
+          'But when you are presented with a problem you have never encountered before, your ability to think logically, recognise patterns, and develop a solution becomes incredibly important.',
+          "Sometimes, the foundation for that ability comes from places we don't even recognise.",
+          'It might come from solving Sudoku puzzles in school, playing number games during computer lab periods, attempting a river-crossing puzzle in a book, or simply being curious enough to figure out how something works.',
+        ],
+      },
+      {
+        heading: 'A thought for anyone learning to code',
+        paragraphs: [
+          'If there is one thing I would like to share with anyone who is beginning their programming journey, it is this:',
+          "**Don't just learn to write code. Learn to think.**",
+          "Solve puzzles. Play logic games. Challenge yourself with problems that require you to think differently. Don't rush to find the answer. Enjoy the process of figuring things out.",
+          'Because sometimes, the skills you develop while doing something completely unrelated to programming might become the very skills that help you solve a programming problem someday.',
+          'And perhaps that is my favourite part of this entire experience.',
+          "Before I learned to write better code, I was already learning how to think like a programmer. I just didn't know it yet.",
+        ],
+      },
+    ],
+  },
   {
     id: 'building-photo-studio-desktop-software',
     slug: 'building-photo-studio-desktop-software',

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface BlogCoverImageProps {
   src?: string;
@@ -16,6 +16,11 @@ export function BlogCoverImage({
   variant = 'card',
 }: BlogCoverImageProps) {
   const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [src]);
+
   const showImage = Boolean(src) && !imgFailed;
 
   const containerClass =
