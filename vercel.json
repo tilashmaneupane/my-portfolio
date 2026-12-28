@@ -11,7 +11,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot).*"
+          "value": ".*([Ff]acebookexternalhit|[Ff]acebot|[Tt]witterbot|[Ll][Ii][Nn][Kk][Ee][Dd][Ii][Nn][Bb][Oo][Tt]|[Ww]hats[Aa]pp|[Dd]iscordbot|[Ss]lackbot|[Tt]elegram[Bb]ot|[Pp]interest|[Mm]eta-[Ee]xternal[Aa]gent|[Aa]pplebot).*"
         }
       ],
       "destination": "/api/share?type=blog&id=:slug"
@@ -22,7 +22,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot).*"
+          "value": ".*([Ff]acebookexternalhit|[Ff]acebot|[Tt]witterbot|[Ll][Ii][Nn][Kk][Ee][Dd][Ii][Nn][Bb][Oo][Tt]|[Ww]hats[Aa]pp|[Dd]iscordbot|[Ss]lackbot|[Tt]elegram[Bb]ot|[Pp]interest|[Mm]eta-[Ee]xternal[Aa]gent|[Aa]pplebot).*"
         }
       ],
       "destination": "/api/share?type=event&id=:id"

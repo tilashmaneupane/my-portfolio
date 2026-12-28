@@ -103,8 +103,10 @@ async function resolveShareImage(item: ShareMetaItem): Promise<string> {
   return item.fallbackImage;
 }
 
+const CANONICAL_ORIGIN = 'https://tilashmaneupane.com.np';
+
 const CRAWLER_UA_REGEX =
-  /(facebookexternalhit|Facebot|Twitterbot|twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|Instagram|meta-externalagent|Meta-ExternalAgent|Applebot)/;
+  /(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|WhatsApp|Discordbot|Slackbot|TelegramBot|Pinterest|meta-externalagent|Applebot)/i;
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -126,13 +128,15 @@ export async function GET(request: Request) {
     DEFAULT_ITEM;
 
   const resolvedImage = await resolveShareImage(item);
-  const siteOrigin = origin && origin !== 'null' ? origin : 'https://tilashmaneupane.com.np';
+  const siteOrigin = origin && origin !== 'null' ? origin : CANONICAL_ORIGIN;
   const targetUrl = `${siteOrigin}${item.path}`;
+  const canonicalUrl = `${CANONICAL_ORIGIN}${item.path}`;
 
   const safeTitle = escapeHtml(item.title);
   const safeDescription = escapeHtml(item.description);
   const safeImage = escapeHtml(resolvedImage);
   const safeTargetUrl = escapeHtml(targetUrl);
+  const safeCanonicalUrl = escapeHtml(canonicalUrl);
   const ogType = item.ogType ?? 'website';
   const humanRedirectTags = isCrawler
     ? ''
@@ -141,20 +145,23 @@ export async function GET(request: Request) {
   <script>window.location.replace(${JSON.stringify(targetUrl)});</script>`;
 
   const html = `<!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 <head>
   <meta charset="utf-8" />
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDescription}" />
-  <link rel="canonical" href="${safeTargetUrl}" />
+  <meta name="author" content="Tilashma Neupane" />
+  <link rel="canonical" href="${safeCanonicalUrl}" />
   <meta property="og:type" content="${ogType}" />
+  <meta property="og:site_name" content="Tilashma Neupane" />
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
   <meta property="og:image" content="${safeImage}" />
   <meta property="og:image:secure_url" content="${safeImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="${safeTargetUrl}" />
+  <meta property="og:image:alt" content="${safeTitle}" />
+  <meta property="og:url" content="${safeCanonicalUrl}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${safeTitle}" />
   <meta name="twitter:description" content="${safeDescription}" />
