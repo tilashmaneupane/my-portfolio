@@ -13,7 +13,12 @@ export interface ShareButtonsProps {
 const DEFAULT_ORIGIN = 'https://tilashmaneupane.com.np';
 
 export function normalizeShareId(id: string): string {
-  return id.replace(/^event-/, '').replace(/^achievement-/, '').replace(/^blog-/, '');
+  return id
+    .trim()
+    .toLowerCase()
+    .replace(/^event-/, '')
+    .replace(/^achievement-/, '')
+    .replace(/^blog-/, '');
 }
 
 export function buildShareUrl(type: ShareContentType, id: string): string {

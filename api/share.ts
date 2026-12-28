@@ -41,7 +41,6 @@ const ITEMS: Record<string, ShareMetaItem> = {
     description:
       'A personal reflection on logical thinking, childhood puzzles, Think Like a Programmer, and how Team Code Red won first place at She Codes using C++.',
     image: 'https://tilashmaneupane.com.np/images/blog/she-codes-cover.jpg',
-    fallbackImage: DEFAULT_FALLBACK_IMAGE,
     path: '/blog/before-i-learned-to-code-i-learned-to-think-she-codes',
     ogType: 'article',
   },
@@ -60,7 +59,6 @@ const ITEMS: Record<string, ShareMetaItem> = {
     description:
       'Moving past AI-generated code to actually understand PostgreSQL, Supabase RLS, SECURITY DEFINER functions, and Tauri v2 auto-updates via GitHub Releases.',
     image: 'https://tilashmaneupane.com.np/images/blog/backend-auto-updates-cover.jpg',
-    fallbackImage: DEFAULT_FALLBACK_IMAGE,
     path: '/blog/understanding-the-how-backend-and-auto-updates',
     ogType: 'article',
   },
@@ -87,7 +85,7 @@ async function resolveShareImage(item: ShareMetaItem): Promise<string> {
   if (!item.fallbackImage) return item.image;
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 1500);
+  const timeoutId = setTimeout(() => controller.abort(), 3000);
   try {
     const res = await fetch(item.image, {
       method: 'HEAD',
@@ -107,8 +105,8 @@ async function resolveShareImage(item: ShareMetaItem): Promise<string> {
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
-  const rawType = (searchParams.get('type') || '').trim();
-  const rawId = (searchParams.get('id') || '').trim();
+  const rawType = (searchParams.get('type') || '').trim().toLowerCase();
+  const rawId = (searchParams.get('id') || '').trim().toLowerCase();
   const version = (searchParams.get('v') || '').trim();
 
   const cleanId = rawId
@@ -148,6 +146,7 @@ export async function GET(request: Request) {
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
   <meta property="og:image" content="${safeImage}" />
+  <meta property="og:image:secure_url" content="${safeImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:url" content="${safeShareUrl}" />
